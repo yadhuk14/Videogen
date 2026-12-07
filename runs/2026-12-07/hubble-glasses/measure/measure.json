@@ -1,0 +1,41 @@
+{
+ "frames_sampled": 62,
+ "luma_p1": 0.009343530051410198,
+ "luma_p5": 0.06418196111917496,
+ "luma_median": 0.7211290597915649,
+ "luma_p95": 0.9963459074497223,
+ "luma_p99": 1.0,
+ "non_ink_p5": 0.07054902613162994,
+ "lit_chroma_p50": 20.698039054870605,
+ "lit_chroma_p90": 56.00892639160156,
+ "black_point_rgb": [
+  0.0,
+  0.0,
+  0.1
+ ],
+ "vignette_corner_over_centre": 0.5900204181671143,
+ "pure_black_pct": 0.6689814814814814,
+ "ink_pixels_pct": 1.4166666666666665,
+ "ink_edge_coverage_pct": 54.23707972051696,
+ "frames": 923,
+ "duration_s": 30.77,
+ "cuts": 8,
+ "cut_frames": [
+  144,
+  145,
+  146,
+  147,
+  148,
+  224,
+  606,
+  781
+ ],
+ "cuts_per_min": 15.6,
+ "moving_frames_pct": 37.527352297593,
+ "hold_frames_pct": 11.487964989059082,
+ "speed_median_px_f": 1.5778383320685023,
+ "speed_p95_px_f": 25.31595047002224,
+ "glide_len_median_f": 35.0,
+ "longest_static_hold_f": 21,
+ "contact_sheets": 16
+}
