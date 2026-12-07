@@ -1,0 +1,11 @@
+node_modules/
+renderer/out/
+runs/**/*.mp4
+runs/**/*.wav
+*.npz
+__pycache__/
+.env
+secrets/
+# Reference frames/sheets from the skill are screenshots of another channel: style study only, never published.
+.claude/skills/cartoon-3d-short/references/frames/
+.claude/skills/cartoon-3d-short/references/sheets/

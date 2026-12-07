@@ -1,0 +1,75 @@
+# Renders one Remotion composition in parallel chunks on free GitHub runners (CPU / SwiftShader WebGL),
+# joins them, muxes the sound mix and runs frame QA. Started by the Claude Code session:
+#   gh workflow run render.yml -f comp=BridgeShort -f audio=renderer/public/bridge/mix.wav -f chunks=20 --ref <branch>
+name: render
+on:
+  workflow_dispatch:
+    inputs:
+      comp:   { description: "Remotion composition id", required: true, default: "BridgeShort" }
+      chunks: { description: "Parallel chunks (max 20 on free plan)", required: true, default: "20" }
+      scale:  { description: "Output scale (1 = 1080x1920, 1.3333 = 1440x2560, 0.5 = draft)", required: true, default: "1" }
+      audio:  { description: "Path to the final mix.wav in the repo (empty = silent)", required: false, default: "" }
+
+env:
+  REMOTION_GL: swangle
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: { matrix: "${{ steps.p.outputs.matrix }}", total: "${{ steps.p.outputs.total }}" }
+    defaults: { run: { working-directory: renderer } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: renderer/package-lock.json }
+      - run: npm ci && npx remotion browser ensure
+      - id: p
+        run: |
+          out=$(node scripts/chunks.mjs "${{ inputs.comp }}" "${{ inputs.chunks }}" | tail -1)
+          echo "total=$(echo "$out" | jq -c .total)" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(echo "$out" | jq -c .matrix)" >> "$GITHUB_OUTPUT"
+
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: { chunk: "${{ fromJSON(needs.plan.outputs.matrix) }}" }
+    defaults: { run: { working-directory: renderer } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: renderer/package-lock.json }
+      - run: npm ci && npx remotion browser ensure
+      - name: Render frames ${{ matrix.chunk.from }}-${{ matrix.chunk.to }}
+        run: |
+          npx remotion render src/index.ts "${{ inputs.comp }}" "out/chunk_$(printf %03d ${{ matrix.chunk.i }}).mp4" \
+            --frames=${{ matrix.chunk.from }}-${{ matrix.chunk.to }} --scale ${{ inputs.scale }} \
+            --gl=swangle --concurrency=100% --codec h264 --crf 16 --log=error
+      - uses: actions/upload-artifact@v4
+        with: { name: "chunk-${{ matrix.chunk.i }}", path: "renderer/out/chunk_*.mp4", retention-days: 3 }
+
+  join:
+    needs: [plan, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: "chunk-*", merge-multiple: true, path: chunks }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Join chunks (+ sound)
+        run: |
+          ls chunks/*.mp4 | sort | sed "s/^/file '$PWD\//;s/$/'/" > list.txt
+          ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
+          if [ -n "${{ inputs.audio }}" ] && [ -f "${{ inputs.audio }}" ]; then
+            ffmpeg -v error -i video.mp4 -i "${{ inputs.audio }}" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest final.mp4
+          else mv video.mp4 final.mp4; fi
+          n=$(ffprobe -v error -count_packets -select_streams v:0 -show_entries stream=nb_read_packets -of csv=p=0 final.mp4)
+          echo "frames=$n expected=${{ needs.plan.outputs.total }}"; test "$n" = "${{ needs.plan.outputs.total }}"
+      - name: Frame QA
+        run: |
+          pip install -q numpy pillow
+          python renderer/scripts/short_qa.py final.mp4 qa || echo "QA script reported issues (see qa/)"
+      - uses: actions/upload-artifact@v4
+        with: { name: "final-${{ inputs.comp }}", path: "final.mp4\nqa/", retention-days: 14 }
