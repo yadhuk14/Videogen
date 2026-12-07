@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { twoTone } from "../videos/bridge/shade";
 import type { Outfit, Expr } from "../videos/bridge/toon";
 import { faceTexture } from "./face";
+import { NOINK } from "../videos/bridge/ink";
 
 export type Pose = {
   bob?: number; lean?: number; yawBody?: number;          // body: vertical bob (m), forward lean (rad), twist (rad)
@@ -167,6 +168,13 @@ export class ToyRig {
       }
       case "bonnet": {
         const c = mesh(G.cap, vinyl(o.dress ?? "#d9a441", 25), H); c.position.y = hy + 0.01; c.rotation.x = -0.35; c.scale.setScalar(1.06);
+        break;
+      }
+      case "helmet": { // astronaut: glass bubble (no ink, no shadow) + collar ring; backpack on the body
+        const glass = new THREE.Mesh(G.ball, new THREE.MeshPhongMaterial({ color: "#cfe8ff", transparent: true, opacity: 0.22, shininess: 120, specular: new THREE.Color("#ffffff"), depthWrite: false }));
+        glass.position.y = hy; glass.scale.setScalar(R * 1.32); glass.layers.set(NOINK); glass.renderOrder = 2; H.add(glass);
+        const collar = mesh(G.joint, vinyl("#c9ced8", 60), H); collar.position.y = hy - R * 1.05; collar.rotation.x = Math.PI / 2; collar.scale.set(2.3, 2.3, 2.0);
+        const pack = mesh(G.box, vinyl("#e9ecf2", 40), this.body); pack.position.set(0, TORSO_Y + 0.08, -0.28); pack.scale.set(0.44, 0.5, 0.2);
         break;
       }
     }
