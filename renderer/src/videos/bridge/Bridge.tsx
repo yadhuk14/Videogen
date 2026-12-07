@@ -19,6 +19,11 @@ import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
 import { TOTAL, FLASH_AT, SHOTS, layersAt, dofAt } from "./story";
+import { LOOK, LIGHTS } from "./lights";
+import { applyHouse } from "../../house/style";
+
+// Channel look (src/house/style.ts): inputProps {house: "A"|"B"|"C"|"none"}, default HOUSE_DEFAULT.
+applyHouse((getInputProps() as { house?: string }).house, LOOK, LIGHTS, GRADES);
 
 export const BRIDGE_FRAMES = TOTAL;
 

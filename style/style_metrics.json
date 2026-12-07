@@ -1,0 +1,17 @@
+{
+ "_about": "Numeric targets for tools/measure/measure.py. v0 = reference-informed (skill reports + our calibration on 38 reference frames: lit_chroma p50/p90 33/55.6, vignette 0.73, non-ink p5 0.12 across all lights). Re-tighten from the user's approved house-style render (Stage 0).",
+ "duration_s":                  {"min": 45,   "max": 70,   "why": "story short length"},
+ "luma_median":                 {"min": 0.33, "max": 0.62, "why": "bright, readable picture (ref day .57, mixed .34)"},
+ "luma_p99":                    {"min": 0.78, "why": "keep near-whites; ref .95"},
+ "non_ink_p5":                  {"min": 0.06, "why": "no crushed blacks outside ink lines (ref .12-.23)"},
+ "pure_black_pct":              {"max": 0.5,  "why": "reference has almost no pure black"},
+ "lit_chroma_p50":              {"min": 28,   "max": 42,   "why": "saturated, not pastel (ref 33-34)"},
+ "lit_chroma_p90":              {"min": 45,   "max": 65,   "why": "bold colour peaks (ref 55)"},
+ "vignette_corner_over_centre": {"max": 1.0,  "why": "corners no brighter than centre (ref .73-.86)"},
+ "ink_edge_coverage_pct":       {"min": 40,   "why": "most edges carry an ink line (ref ~50 on this metric)"},
+ "cuts_per_min":                {"max": 15,   "why": "glide, don't cut (ref: most shorts 0-1 hard cuts)"},
+ "moving_frames_pct":           {"min": 55,   "why": "camera almost always moving (ref 65 %)"},
+ "longest_static_hold_f":       {"max": 4,    "why": "every hold creeps; frozen holds read as glitches"},
+ "glide_len_median_f":          {"min": 12,   "max": 40,   "why": "eased glides ~23 f, not 3-frame snaps"},
+ "speed_p95_px_f":              {"max": 60,   "why": "no whip-pans (ref peak 14-16 median, kicks excepted)"}
+}
