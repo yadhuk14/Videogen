@@ -63,7 +63,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Join chunks (+ sound)
         run: |
-          ls chunks/*.mp4 | sort | sed "s/^/file '$PWD\//;s/$/'/" > list.txt
+          for c in $(ls chunks/*.mp4 | sort); do echo "file '$PWD/$c'"; done > list.txt
           ffmpeg -v error -f concat -safe 0 -i list.txt -c copy video.mp4
           if [ -n "${{ inputs.audio }}" ] && [ -f "${{ inputs.audio }}" ]; then
             ffmpeg -v error -i video.mp4 -i "${{ inputs.audio }}" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 192k -shortest final.mp4
