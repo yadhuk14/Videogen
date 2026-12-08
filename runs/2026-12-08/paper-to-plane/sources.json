@@ -1,0 +1,6 @@
+{"claims": {
+ "a paper plane glides: it can only trade height for distance (no thrust)": ["https://www.grc.nasa.gov/WWW/K-12/Summer_Training/Elementary97/planearticle.html", "https://howthingsfly.si.edu/flight-dynamics/roll-pitch-and-yaw"],
+ "wings turn the airflow downward; the reaction pushes the wing up (lift)": ["https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/lift-3", "https://howthingsfly.si.edu/node/69"],
+ "engines provide thrust": ["https://www.grc.nasa.gov/WWW/k-12/airplane/right2.html", "https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf"],
+ "ailerons = roll, elevator = pitch (climb), rudder = yaw (turn)": ["https://en.wikipedia.org/wiki/Flight_control_surfaces", "https://howthingsfly.si.edu/flight-dynamics/roll-pitch-and-yaw", "https://www.faa.gov/sites/faa.gov/files/08_phak_ch6.pdf"]},
+ "request": "user: progressive-build educational, paper glider -> airplane"}
