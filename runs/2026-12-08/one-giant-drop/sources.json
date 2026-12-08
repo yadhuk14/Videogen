@@ -1,0 +1,5 @@
+{"claims": {
+ "whole scenario (100 km storm, 6 cm TPW, one >1 km drop forming ~2 km up, 90 m/s at cloud base, >200 m/s at impact, supersonic sideways jet, destruction out to 20-30 km, 'Skrillex Storm ... one hell of a drop')": ["https://what-if.xkcd.com/12/", "https://kottke.org/12/09/a-skrillex-storm-with-a-single-giant-drop"],
+ "total precipitable water = depth of water if all vapour in an air column condensed": ["https://en.wikipedia.org/wiki/Precipitable_water", "https://www.goes-r.gov/products/baseline-total-precipitable-water.html"],
+ "100 km x 100 km x 6 cm = 6e8 m^3 = 600 million tonnes; sphere of 6e8 m^3 has diameter (6V/pi)^(1/3) = 1.05 km": ["arithmetic", "https://what-if.xkcd.com/12/"]},
+ "request": "user script (Randall Munroe's What If #12, rainstorm as one drop), tightened to ~22 s; hypothetical, not a real event"}

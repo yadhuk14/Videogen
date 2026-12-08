@@ -9,6 +9,7 @@ import { MoonBears, MOONBEARS_FRAMES } from "./videos/moonBears/MoonBears";
 import { PaperPlane, PAPERPLANE_FRAMES } from "./videos/paperPlane/PaperPlane";
 import { PaperJet, PAPERJET_FRAMES } from "./videos/paperJet/PaperJet";
 import { EarthJump, EARTHJUMP_FRAMES } from "./videos/earthJump/EarthJump";
+import { GiantDrop, GIANTDROP_FRAMES } from "./videos/giantDrop/GiantDrop";
 
 export const Root: React.FC = () => (
   <>
@@ -20,6 +21,7 @@ export const Root: React.FC = () => (
     <Composition id="PaperPlane" component={PaperPlane} durationInFrames={PAPERPLANE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PaperJet" component={PaperJet} durationInFrames={PAPERJET_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="EarthJump" component={EarthJump} durationInFrames={EARTHJUMP_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="GiantDrop" component={GiantDrop} durationInFrames={GIANTDROP_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ToyLab" component={ToyLab} durationInFrames={TOYLAB_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
