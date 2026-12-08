@@ -7,6 +7,7 @@ import { HubbleC, HUBBLEC_FRAMES } from "./videos/hubbleC/HubbleC";
 import { MeteorNap, METEOR_FRAMES } from "./videos/meteorNap/MeteorNap";
 import { MoonBears, MOONBEARS_FRAMES } from "./videos/moonBears/MoonBears";
 import { PaperPlane, PAPERPLANE_FRAMES } from "./videos/paperPlane/PaperPlane";
+import { PaperJet, PAPERJET_FRAMES } from "./videos/paperJet/PaperJet";
 
 export const Root: React.FC = () => (
   <>
@@ -16,6 +17,7 @@ export const Root: React.FC = () => (
     <Composition id="MeteorNap" component={MeteorNap} durationInFrames={METEOR_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MoonBears" component={MoonBears} durationInFrames={MOONBEARS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="PaperPlane" component={PaperPlane} durationInFrames={PAPERPLANE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="PaperJet" component={PaperJet} durationInFrames={PAPERJET_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ToyLab" component={ToyLab} durationInFrames={TOYLAB_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
