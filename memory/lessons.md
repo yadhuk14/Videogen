@@ -47,3 +47,10 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
 - 9:16 framing again: Kai fell off-frame in 3 of 5 sets on the first stills pass; place him on the camera's sight line
   (horizontal half-width ~0.25 x distance at fov 46). Spray/flood geometry can hide Kai: cap the flood radius short of him.
 - Uploaded scheduled 20:00 IST: https://youtube.com/shorts/BlfregweA90 (same slot as earth-jump, user's choice).
+
+## 2026-12-08 WindowHole (user script, 22.4 s)
+- User script said the breather hole works "between inner and middle panes"; sources: it is IN the middle pane and lets
+  cabin air into the middle-outer gap (outer pane carries the load). Reworded and told the user.
+- Kai "riding" a fuselage: put his y on the fuselage top + the plane's bob, or he floats. Arrows sticking out toward the
+  camera read as thin lines: shoot them from the side.
+- Uploaded scheduled 19:00 IST: https://youtube.com/shorts/hKiaqP1fwOg
