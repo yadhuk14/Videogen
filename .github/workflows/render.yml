@@ -10,6 +10,9 @@ on:
       scale:  { description: "Output scale (1 = 1080x1920, 1.3333 = 1440x2560, 0.5 = draft)", required: true, default: "1" }
       audio:  { description: "Path to the final mix.wav in the repo (empty = silent)", required: false, default: "" }
 
+permissions:
+  contents: write
+
 env:
   REMOTION_GL: swangle
 
@@ -73,3 +76,10 @@ jobs:
           python renderer/scripts/short_qa.py final.mp4 qa || echo "QA script reported issues (see qa/)"
       - uses: actions/upload-artifact@v4
         with: { name: "final-${{ inputs.comp }}", path: "final.mp4\nqa/", retention-days: 14 }
+      - name: Publish to a release (download from the phone / the session)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          tag="render-${{ inputs.comp }}-${{ github.run_id }}"
+          gh release create "$tag" final.mp4 --repo "${{ github.repository }}" --prerelease \
+            --title "Render ${{ inputs.comp }} (run ${{ github.run_id }})" --notes "Rendered on GitHub Actions from ${{ github.sha }}."
+          echo "### Video: https://github.com/${{ github.repository }}/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
