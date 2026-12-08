@@ -7,7 +7,9 @@ cloud session: nobody is watching live, so finish on your own, keep the user inf
 unfinished or unchecked. Hard deadline: the upload must be done **20 min before the slot**; if you cannot make it,
 stop, tell the user (PushNotification / final message) why, and upload nothing.
 
-0. **Repo + setup.** If `/home/user/shorts-factory` (or any checkout of `yadhuk14/Videogen`) is missing, attach it with
+0. **Slot free?** Daily runs start 2026-12-09 (IST): on 2026-12-08 stop at once and do nothing. Also stop (nothing to
+   do) if a `publish/*.json` already has `publishAt` equal to this slot.
+0b. **Repo + setup.** If `/home/user/shorts-factory` (or any checkout of `yadhuk14/Videogen`) is missing, attach it with
    add_repo(owner "yadhuk14", repo "Videogen", access "push") and clone it to `/home/user/shorts-factory`. Then
    `bash tools/setup_session.sh` (pip deps, Kokoro voices, renderer npm). Read `CLAUDE.md` and `memory/lessons.md`.
    GitHub API: REST only (`gh api ...`); GraphQL `gh` commands (`gh workflow run`, `gh release download`) fail here.

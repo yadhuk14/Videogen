@@ -27,3 +27,12 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
 - `youtubeSignupRequired` (401 on the upload call, token refresh fine) = the Google account has no YouTube channel yet.
 - OAuth app is in Testing (Publish app was greyed out): refresh token expires ~7 days → needs a privacy-policy/home page to go to production.
 - Re-run an upload with: POST actions/workflows/upload.yml/dispatches {ref: main, inputs: {id}}.
+
+## Shorts 2 + 3 (2026-12-08) and the daily schedule
+- Template for new Shorts: renderer/src/videos/meteorNap (uses theme/kit.tsx + theme/props.ts). Build + 2 still rounds + render ≈ 1.5 h each.
+- Wikipedia/BBC/NASA etc. are blocked for curl in cloud sessions: use the web-fetch agent for Wikipedia, WebSearch for 2nd sources.
+- make_timing prefix matching: "an" hits "and", "the" hits "they" -> anchor on a neighbouring word with an offset.
+- 9:16 frames are narrow: long props (gun) must be scaled down and shot down their length; small characters need the camera ~5 m away.
+- Inky splash starts 16 f before its cut: don't put a key moment (close-up) in that window.
+- publishAt works through the API (YouTube kept privacyStatus private + publishAt). Scheduled: XCYDsyEkrRQ (20:00 IST), yi5OpPuiuqY (21:30 IST).
+- Scheduled tasks: 07:22 / 14:22 / 18:52 IST fresh sessions run /make-short for 10:00 / 17:00 / 21:30.
