@@ -1,0 +1,12 @@
+{
+  "facts": [
+    {"claim": "Stefan Mandel won the lottery 14 times (counts range 12-14 by source) using a combination-buying method",
+     "sources": ["https://en.wikipedia.org/wiki/Stefan_Mandel", "https://www.npr.org/sections/money/2023/07/stefan-mandel-lottery"]},
+    {"claim": "Method: when the jackpot is worth more than the cost of buying every combination, buy them all; friends then investors funded it and tickets were filled in by hand, later printed by computer",
+     "sources": ["https://en.wikipedia.org/wiki/Stefan_Mandel", "https://www.washingtonpost.com/archive/politics/1992/03/10/group-tries-to-buy-up-all-the-tickets-in-va-lottery/"]},
+    {"claim": "February 1992 Virginia Lottery jackpot of about $27 million won by Mandel's investor group after buying millions of tickets",
+     "sources": ["https://www.washingtonpost.com/archive/politics/1992/03/10/group-tries-to-buy-up-all-the-tickets-in-va-lottery/", "https://en.wikipedia.org/wiki/Stefan_Mandel"]},
+    {"claim": "Lotteries changed rules afterwards (bans on bulk purchases, larger number pools), closing the loophole",
+     "sources": ["https://en.wikipedia.org/wiki/Stefan_Mandel", "https://www.npr.org/sections/money/2023/07/stefan-mandel-lottery"]}
+  ]
+}
