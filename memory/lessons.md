@@ -36,3 +36,8 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
 - Inky splash starts 16 f before its cut: don't put a key moment (close-up) in that window.
 - publishAt works through the API (YouTube kept privacyStatus private + publishAt). Scheduled: XCYDsyEkrRQ (20:00 IST), yi5OpPuiuqY (21:30 IST).
 - Scheduled tasks: 07:22 / 14:22 / 18:52 IST fresh sessions run /make-short for 10:00 / 17:00 / 21:30.
+
+## 2026-12-08 EarthJump (user script, 25.2 s)
+- User scripts can carry wrong numbers: "285 sextillion jumpers for 1 m/s" was ~10x off (Allain: 2.6e-13 m/s per 7e9 jumpers -> ~2.7e22). Check the maths, correct it, tell the user.
+- A 150-word user script needs cutting to ~80 words for a 25 s cut (Kokoro bm_george 1.32 -> 3.3 words/s).
+- InstancedMesh crowds (4 colours x ~1000) render fine with ink + twoTone; whole build + render ≈ 1 h.
