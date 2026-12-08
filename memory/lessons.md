@@ -7,3 +7,11 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
 - Kokoro bm_george at speed 1.22 gives ~30 s for 83 words. Whisper writes numbers as digits: match on words, not numbers.
 - Measured misses to fix next time: picture too bright (luma median .72 vs <=.62), too pastel (chroma p50 21 vs 28+),
   camera holds still too long (37 % moving vs 55 %); keep a slow creep on every hold.
+
+## 2026-12-08 Theme C remake (22 s)
+- Theme C is the house style (style/themes/TemplateC.dc.html). Old metric targets come from the stick-card reference and
+  conflict with it: pure black (Inky, ink splash, gutters) 2.3 %, chroma p90 77 (pop yellow/red), "cuts" 32/min (the
+  transitions register as cuts). Re-fit these on the user's approved Theme C render instead of "fixing" the video.
+- Real misses to watch: luma median .30 (blue/night beats run dark) and camera moving 47 % (freeze + holds).
+- Whisper drops/merges words ("1 .3mm"): make_captions.py aligns the script text so captions stay correct.
+- Panel split: render 3D into the top panel with camera.setViewOffset (no second canvas needed).

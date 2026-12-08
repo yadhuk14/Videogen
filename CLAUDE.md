@@ -1,7 +1,7 @@
 # Shorts Factory
 
-Daily pipeline: trending topic → "absurd but true" animated story Short (2D cartoon cards in a 3D toon world,
-three.js inside Remotion) → measured QA → human approval → YouTube upload. Everything runs inside Claude Code;
+Daily pipeline: trending topic → "absurd but true" animated story Short in OUR house style **Theme C, Comic Hybrid
+2.5D** (3D toon bodies + ink outlines, 2D faces/effects/text on top; three.js inside Remotion) → measured QA → human approval → YouTube upload. Everything runs inside Claude Code;
 no Claude API calls. Heavy rendering runs on GitHub Actions (`.github/workflows/render.yml`), never locally in
 full unless asked.
 
@@ -14,14 +14,23 @@ full unless asked.
 - `tools/`: deterministic helpers (trends, TTS, voice clean-up, measure, upload, analytics).
 - `memory/brain.db` + `memory/lessons.md`: long-term memory. Read `lessons.md` every run.
 - `runs/<date>/<slug>/`: everything one Short produced.
-- `style/`: OUR house style bible + numeric targets.
+- `style/`: OUR house style bible + numeric targets. `style/themes/TemplateC.dc.html` = the user's Theme C design file:
+  THE reference for palette, characters, sets, transitions and caption style. Code: `renderer/src/theme/`
+  (`c.ts` palette/colour script/Kai/fonts, `overlay.tsx` Inky/captions/SFX/speed lines/panels, `print.ts` halftone +
+  misregistration, `stage.ts` sunburst stage). Example: `renderer/src/videos/hubbleC/`.
 
 ## Rules
 - Follow `.claude/skills/cartoon-3d-short/SKILL.md` for the build. Use its references for the LOOK only:
   never copy a reference channel's scripts, characters, shots or topics, never name it, never publish its frames.
 - Story formula: one-line paradox hook → setting → 3-4 escalating beats → snap → deadpan double line →
   one-idea explanation via an everyday analogy ("You see…" or a variant; vary it) → consequence → callback twist.
-  ~3.7 words/s, 45-70 s, no dead air. English only. No captions burned in.
+  ~3.7 words/s, **10-25 s**, no dead air. English only. **Full word-synced captions** (paper caption boxes,
+  `tools/make_captions.py`).
+- Theme C in every Short: palette paper #FFF4DC / ink blue #1D4E89 / comic red #D62839 / pop yellow #FFD60A /
+  ink #121212; colour script Hook red → Context paper → Conflict night #3A4250 → Turn blue → Payoff yellow sunburst.
+  Kai (host: goggles, red scarf, blue suit, comic face) and Inky (ink-blot sidekick) appear in every video.
+  Scene changes use the transition kit (panel break, Inky splash, SFX smash, freeze + caption), not plain cuts.
+  Characters on 2s, camera on 1s.
 - Every fact has ≥2 sources written in `runs/.../sources.json`; jokes are researched real facts.
 - Never redo a story already done by a big channel (check with `tools/competition.py`) or by us (`brain.db`).
 - Blocklist: tragedies involving private people, medical/financial/legal/political advice, NSFW, ongoing

@@ -1,0 +1,10 @@
+{"claims": [
+ {"claim": "Hubble launched in 1990 (April 24, STS-31)", "sources": ["https://en.wikipedia.org/wiki/Hubble_Space_Telescope", "https://en.wikipedia.org/wiki/STS-61"]},
+ {"claim": "Cost billions (approx. $4.7B in 2010 dollars at launch)", "sources": ["https://en.wikipedia.org/wiki/Hubble_Space_Telescope"]},
+ {"claim": "First images were blurred by spherical aberration", "sources": ["https://en.wikipedia.org/wiki/Hubble_Space_Telescope", "https://en.wikipedia.org/wiki/Corrective_Optics_Space_Telescope_Axial_Replacement"]},
+ {"claim": "Mirror ground to the wrong shape; outer edge too flat by ~2200 nm (2 thousandths of a mm)", "sources": ["https://en.wikipedia.org/wiki/Hubble_Space_Telescope", "https://en.wikipedia.org/wiki/Corrective_Optics_Space_Telescope_Axial_Replacement"]},
+ {"claim": "Null corrector testing tool misassembled: one lens out of position by 1.3 mm (Allen Commission)", "sources": ["https://en.wikipedia.org/wiki/Hubble_Space_Telescope"]},
+ {"claim": "December 1993 STS-61 astronauts installed COSTAR corrective optics, described as 'spectacles'", "sources": ["https://en.wikipedia.org/wiki/STS-61", "https://en.wikipedia.org/wiki/Corrective_Optics_Space_Telescope_Axial_Replacement", "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"]},
+ {"claim": "COSTAR removed in 2009 (16 years after 1993); now displayed at the Smithsonian National Air and Space Museum", "sources": ["https://en.wikipedia.org/wiki/Corrective_Optics_Space_Telescope_Axial_Replacement", "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"]}
+],
+ "notes": "Primary sources cited by these articles: NASA SP-1998-4219, Allen Commission report, CBS (Harwood 2015), NASA Goddard COSTAR fact sheet. Competition check not run (YouTube search API not configured yet); the Hubble-glasses story is well known, so it is a test topic, not a channel launch topic."}

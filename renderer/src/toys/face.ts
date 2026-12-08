@@ -18,18 +18,23 @@ const EXPR: Record<Expr, [EyeK, MouthK, BrowK]> = {
   smile: ["open", "smile", "flat"], smile_closed: ["happy", "smile", "flat"], lick: ["happy", "tongue", "up"],
 };
 export const EXPRESSIONS = Object.keys(EXPR) as Expr[];
+/** Theme C adds three named comic faces (design file: Focused / Panic / Victory). Toy style maps them onto old ones. */
+export type FaceExpr = Expr | "focused" | "panic" | "victory";
+export type FaceStyle = "toy" | "comic";
+const TOY_ALIAS: Record<string, Expr> = { focused: "stern", panic: "shock", victory: "laugh" };
 
 const cache = new Map<string, THREE.CanvasTexture>();
 
-export function faceTexture(expr: Expr, blink: number, opts: { moustache?: string; cheek?: string } = {}) {
+export function faceTexture(expr: FaceExpr, blink: number, opts: { moustache?: string; cheek?: string; style?: FaceStyle } = {}) {
   const b = blink >= 0.75 ? 2 : blink >= 0.25 ? 1 : 0; // 0 open, 1 half, 2 shut
-  const key = `${expr}|${b}|${opts.moustache ?? ""}|${opts.cheek ?? ""}`;
+  const key = `${expr}|${b}|${opts.moustache ?? ""}|${opts.cheek ?? ""}|${opts.style ?? "toy"}`;
   const hit = cache.get(key);
   if (hit) return hit;
   const cv = document.createElement("canvas");
   cv.width = cv.height = FACE_PX;
   const g = cv.getContext("2d")!;
-  drawFace(g, EXPR[expr] ?? EXPR.neutral, b, opts);
+  if (opts.style === "comic") drawComic(g, expr, b);
+  else drawFace(g, EXPR[(TOY_ALIAS[expr] ?? expr) as Expr] ?? EXPR.neutral, b, opts);
   const tex = new THREE.CanvasTexture(cv);
   tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   cache.set(key, tex);
@@ -106,5 +111,68 @@ function drawFace(g: CanvasRenderingContext2D, [eye, mouth, brow]: [EyeK, MouthK
       for (let i = 1; i <= 6; i++) g.lineTo(cx - 30 + i * 10, my + (i % 2 ? -7 : 7)); g.stroke(); break;
     case "tongue": g.beginPath(); g.arc(cx, my - 22, 30, Math.PI * 0.2, Math.PI * 0.8); g.stroke();
       g.fillStyle = TONGUE; g.beginPath(); g.ellipse(cx + 10, my + 14, 13, 16, 0.2, 0, Math.PI * 2); g.fill(); break;
+  }
+}
+
+// ---------------- Theme C comic faces (from TemplateC.dc.html "Kai's drawn faces") ----------------
+// Ink #121212 only: thick angled brows, tall ink-oval eyes with a white dot, filled ink mouths. Panic: big white
+// ringed eyes with small pupils, open O mouth and a blue sweat drop. Victory: happy arc eyes + filled grin.
+const INK = "#121212", BLUE = "#1D4E89";
+type CEye = "oval" | "ring" | "arc" | "dot";
+type CMouth = "line" | "smile" | "grin" | "O" | "frown" | "wavy";
+type CBrow = "angry" | "up" | "flat" | "worried" | "none";
+const COMIC: Record<string, [CEye, CMouth, CBrow, boolean?]> = {
+  neutral: ["oval", "line", "flat"], smile: ["oval", "smile", "flat"], smile_closed: ["arc", "smile", "flat"],
+  focused: ["dot", "line", "angry"], stern: ["dot", "frown", "angry"], grin: ["oval", "grin", "up"],
+  victory: ["arc", "grin", "up"], laugh: ["arc", "grin", "up"], relief: ["arc", "smile", "flat"], relief_open: ["arc", "grin", "up"],
+  panic: ["ring", "O", "worried", true], shock: ["ring", "O", "up"], nervous: ["oval", "wavy", "worried", true],
+  dazed: ["ring", "wavy", "worried"], pained: ["arc", "frown", "worried"], whistle: ["oval", "O", "up"], lick: ["arc", "smile", "up"],
+};
+
+function drawComic(g: CanvasRenderingContext2D, expr: string, blink: number) {
+  const [eye, mouth, brow, sweat] = COMIC[expr] ?? COMIC.neutral;
+  const S = FACE_PX, ex = [S * 0.385, S * 0.615], ey = S * 0.47, my = S * 0.645;
+  g.translate(S / 2, S / 2); g.scale(1.45, 1.45); g.translate(-S / 2, -S / 2);
+  g.lineCap = "round"; g.lineJoin = "round"; g.strokeStyle = INK; g.fillStyle = INK;
+  const shut = blink === 2;
+  for (let i = 0; i < 2; i++) {
+    const x = ex[i];
+    g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 10;
+    if (shut || eye === "arc") { g.beginPath(); g.arc(x, ey + 12, 22, Math.PI * 1.12, Math.PI * 1.88); g.stroke(); continue; }
+    const half = blink === 1 ? 0.45 : 1;
+    if (eye === "ring") {
+      g.fillStyle = "#ffffff"; g.lineWidth = 8;
+      g.beginPath(); g.ellipse(x, ey, 30, 30 * half, 0, 0, Math.PI * 2); g.fill(); g.stroke();
+      g.fillStyle = INK; g.beginPath(); g.arc(x, ey, 8, 0, Math.PI * 2); g.fill();
+      continue;
+    }
+    if (eye === "dot") { g.beginPath(); g.ellipse(x, ey + 4, 12, 13 * half, 0, 0, Math.PI * 2); g.fill(); continue; }
+    g.beginPath(); g.ellipse(x, ey, 15, 25 * half, 0, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x + 4, ey - 9 * half, 5.5, 0, Math.PI * 2); g.fill();
+  }
+  if (brow !== "none") {
+    g.strokeStyle = INK; g.lineWidth = 13;
+    for (let i = 0; i < 2; i++) {
+      const x = ex[i], side = i ? 1 : -1, y = ey - 50;
+      const [inner, outer] = brow === "angry" ? [14, -8] : brow === "up" ? [-12, -2] : brow === "worried" ? [-14, 8] : [0, 0];
+      g.beginPath(); g.moveTo(x - 26 * side, y + inner); g.lineTo(x + 26 * side, y + outer); g.stroke();
+    }
+  }
+  const cx = S / 2;
+  g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 11;
+  switch (mouth) {
+    case "line": g.beginPath(); g.moveTo(cx - 24, my); g.lineTo(cx + 24, my); g.stroke(); break;
+    case "smile": g.beginPath(); g.moveTo(cx - 34, my - 6); g.quadraticCurveTo(cx, my + 34, cx + 34, my - 6); g.closePath(); g.fill(); break;
+    case "grin": g.beginPath(); g.moveTo(cx - 46, my - 10); g.quadraticCurveTo(cx, my + 58, cx + 46, my - 10); g.closePath(); g.fill();
+      g.fillStyle = "#D62839"; g.beginPath(); g.ellipse(cx, my + 20, 18, 8, 0, 0, Math.PI * 2); g.fill(); break;
+    case "O": g.beginPath(); g.ellipse(cx, my + 10, 20, 27, 0, 0, Math.PI * 2); g.fill(); break;
+    case "frown": g.beginPath(); g.arc(cx, my + 28, 26, Math.PI * 1.22, Math.PI * 1.78); g.stroke(); break;
+    case "wavy": g.beginPath(); g.moveTo(cx - 32, my);
+      for (let i = 1; i <= 6; i++) g.lineTo(cx - 32 + i * 10.7, my + (i % 2 ? -8 : 8)); g.stroke(); break;
+  }
+  if (sweat) { // blue sweat drop at the temple
+    const x = S * 0.79, y = S * 0.33;
+    g.fillStyle = BLUE; g.beginPath(); g.moveTo(x, y - 34); g.quadraticCurveTo(x + 24, y + 4, x, y + 12); g.quadraticCurveTo(x - 24, y + 4, x, y - 34); g.fill();
+    g.fillStyle = "rgba(255,255,255,0.8)"; g.beginPath(); g.ellipse(x - 5, y - 2, 4, 7, 0.3, 0, Math.PI * 2); g.fill();
   }
 }

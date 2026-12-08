@@ -4,8 +4,8 @@
 // Units are metres, origin between the feet, facing +z. Pose is applied with ToyRig.pose(p) (pure data, see pose.ts).
 import * as THREE from "three";
 import { twoTone } from "../videos/bridge/shade";
-import type { Outfit, Expr } from "../videos/bridge/toon";
-import { faceTexture } from "./face";
+import type { Outfit } from "../videos/bridge/toon";
+import { faceTexture, FaceExpr, FaceStyle } from "./face";
 import { NOINK } from "../videos/bridge/ink";
 
 export type Pose = {
@@ -14,8 +14,11 @@ export type Pose = {
   armL?: [number, number, number]; armR?: [number, number, number]; // [swing fwd, raise sideways, elbow bend] (rad)
   headYaw?: number; headTilt?: number; headNod?: number;
   sit?: number;                                           // 0..1: legs forward, hips down
-  expr?: Expr; blink?: number;
+  expr?: FaceExpr; blink?: number;
+  wind?: number;                                          // scarf tail flutter phase (rad)
 };
+/** toy outfit = card Outfit + theme extras: goggles (lens colour), scarf (colour), face style */
+export type ToyOutfit = Outfit & { goggles?: string; scarf?: string; face?: FaceStyle };
 
 // vinyl skin tones: warmer/more saturated than the card skins so they survive the two-tone shade
 const SKIN_TOY: Record<string, string> = { "#ffe2c2": "#ffd2a6", "#f5c9a0": "#f2b98a", "#ecd0b6": "#e8bc96", "#c99067": "#c0845a" };
@@ -74,10 +77,11 @@ export class ToyRig {
   private legs: THREE.Group[] = [];
   private feet: THREE.Object3D[] = [];
   private arms: { sh: THREE.Group; el: THREE.Group }[] = [];
-  private o: Outfit;
+  private o: ToyOutfit;
+  private tail?: THREE.Group;
   private scaleK: number;
 
-  constructor(o: Outfit) {
+  constructor(o: ToyOutfit) {
     this.o = o;
     const kid = o.build === "kid", stout = o.build === "stout";
     this.scaleK = kid ? 0.66 : 1;
@@ -109,6 +113,26 @@ export class ToyRig {
       polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 0.6);
     const face = new THREE.Mesh(G.face, this.faceMat); face.position.copy(hd.position); face.scale.copy(hd.scale); this.head.add(face);
     this.hat(o, HEAD_C - NECK_Y);
+    if (o.goggles) { // Kai: goggles pushed up on the forehead, ink strap round the head, yellow lenses
+      const hy = HEAD_C - NECK_Y;
+      const strap = mesh(G.joint, vinyl("#121212", 20), this.head); strap.position.y = hy + R * 0.42; strap.rotation.x = Math.PI / 2 - 0.12;
+      strap.scale.set(R * 9.4, R * 9.4, 2.2);
+      for (const sx of [-1, 1]) {
+        const dir = new THREE.Vector3(sx * 0.36, 0.5, 0.79).normalize();
+        const g = new THREE.Group(); g.position.copy(dir.clone().multiplyScalar(R * 1.02)).add(new THREE.Vector3(0, hy, 0));
+        g.lookAt(dir.clone().multiplyScalar(5).add(g.position)); this.head.add(g);
+        const lensM = mesh(G.cyl, vinyl(o.goggles, 120), g); lensM.rotation.x = Math.PI / 2; lensM.scale.set(0.1, 0.07, 0.1); lensM.position.z = 0.02;
+        const rimM = mesh(G.joint, vinyl("#121212", 40), g); rimM.scale.set(1.08, 1.08, 1.6); rimM.position.z = 0.055;
+        const glint = new THREE.Mesh(G.box, new THREE.MeshBasicMaterial({ color: "#ffffff" })); glint.scale.set(0.045, 0.014, 0.004);
+        glint.position.set(-0.03, 0.03, 0.058); glint.rotation.z = 0.6; glint.layers.set(NOINK); g.add(glint);
+      }
+    }
+    if (o.scarf) { // red scarf: neck roll + a tail over the right shoulder that flutters with pose.wind
+      const roll = mesh(G.joint, vinyl(o.scarf, 25), this.body); roll.position.y = NECK_Y - 0.01; roll.rotation.x = Math.PI / 2; roll.scale.set(1.5, 1.5, 2.6);
+      this.tail = new THREE.Group(); this.tail.position.set(0.12, NECK_Y - 0.02, -0.2); this.body.add(this.tail);
+      const a = mesh(G.box, vinyl(o.scarf, 25), this.tail); a.scale.set(0.12, 0.26, 0.05); a.position.y = -0.12;
+      const b = mesh(G.box, vinyl(o.scarf, 25), this.tail); b.scale.set(0.11, 0.2, 0.05); b.position.set(0.02, -0.32, -0.03); b.rotation.x = 0.3;
+    }
 
     // legs (pivot at hip) + boots
     for (const s of [-1, 1]) {
@@ -197,7 +221,8 @@ export class ToyRig {
       el.rotation.x = -bend;
     });
     this.head.rotation.set(p.headNod ?? 0, p.headYaw ?? 0, p.headTilt ?? 0, "YXZ");
-    const tex = faceTexture(p.expr ?? "smile", p.blink ?? 0, { moustache: this.o.moustache });
+    if (this.tail) { const w = p.wind ?? 0; this.tail.rotation.set(0.5 + 0.18 * Math.sin(w), 0, 0.35 + 0.12 * Math.sin(w * 1.7 + 1)); }
+    const tex = faceTexture(p.expr ?? "smile", p.blink ?? 0, { moustache: this.o.moustache, style: this.o.face });
     if (this.faceMat.map !== tex) { this.faceMat.map = tex; this.faceMat.needsUpdate = true; }
   }
 }
