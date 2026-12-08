@@ -1,0 +1,6 @@
+{"claims": {
+ "cabin windows have 3 panes; the small breather/bleed hole is in the middle pane": ["https://fortune.com/2015/06/01/airplane-window-holes/", "https://time.com/4725944/tiny-hole-airplane-windows-travel", "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371"],
+ "the hole lets cabin pressure into the gap so the outer pane carries the pressure load; middle pane is a fail-safe backup": ["https://fortune.com/2015/06/01/airplane-window-holes/", "https://gizmodo.com/why-is-there-a-hole-in-airplane-windows-1703660371"],
+ "the hole also lets moisture out, keeping the window from fogging": ["https://time.com/4725944/tiny-hole-airplane-windows-travel", "https://www.mentalfloss.com/transportation/planes-airports/why-do-airplane-windows-have-tiny-holes"],
+ "cruise ~35,000 ft: thin outside air, pressurised cabin": ["https://fortune.com/2015/06/01/airplane-window-holes/", "https://www.afar.com/magazine/why-airplane-windows-have-tiny-holes"]},
+ "request": "user script (airplane window breather hole); 'between inner and middle layers' reworded: hole is in the middle pane and lets cabin air into the middle-outer gap"}
