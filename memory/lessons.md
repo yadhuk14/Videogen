@@ -21,3 +21,9 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
   Cloud frames match local (mean abs diff ~2/255 = encoding noise). Always render finals on Actions.
 - Session API access is REST only (`gh api repos/...`); GraphQL-backed gh commands (`gh workflow run`, `gh release
   download`) fail. Dispatch: POST actions/workflows/render.yml/dispatches; fetch: releases/assets/<id> with octet-stream.
+
+## YouTube upload (2026-12-08)
+- First upload OK: hubble-glasses-c → https://youtube.com/shorts/KISB0Xpy5N0 (private, containsSyntheticMedia=true).
+- `youtubeSignupRequired` (401 on the upload call, token refresh fine) = the Google account has no YouTube channel yet.
+- OAuth app is in Testing (Publish app was greyed out): refresh token expires ~7 days → needs a privacy-policy/home page to go to production.
+- Re-run an upload with: POST actions/workflows/upload.yml/dispatches {ref: main, inputs: {id}}.
