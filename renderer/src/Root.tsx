@@ -5,6 +5,7 @@ import { ToyLab, TOYLAB_FRAMES } from "./toys/ToyLab";
 import { HubbleShort, HUBBLE_FRAMES } from "./videos/hubble/Hubble";
 import { HubbleC, HUBBLEC_FRAMES } from "./videos/hubbleC/HubbleC";
 import { MeteorNap, METEOR_FRAMES } from "./videos/meteorNap/MeteorNap";
+import { MoonBears, MOONBEARS_FRAMES } from "./videos/moonBears/MoonBears";
 
 export const Root: React.FC = () => (
   <>
@@ -12,6 +13,7 @@ export const Root: React.FC = () => (
     <Composition id="HubbleShort" component={HubbleShort} durationInFrames={HUBBLE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="HubbleC" component={HubbleC} durationInFrames={HUBBLEC_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="MeteorNap" component={MeteorNap} durationInFrames={METEOR_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="MoonBears" component={MoonBears} durationInFrames={MOONBEARS_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ToyLab" component={ToyLab} durationInFrames={TOYLAB_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

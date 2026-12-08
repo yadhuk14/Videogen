@@ -1,0 +1,6 @@
+{"claims": {
+ "Beresheet crashed on the Moon 11 April 2019 carrying tardigrades": ["https://en.wikipedia.org/wiki/Beresheet", "https://en.wikipedia.org/wiki/Tardigrades_on_the_Moon"],
+ "tardigrades survive exposure to the vacuum of space": ["https://en.wikipedia.org/wiki/Tardigrade"],
+ "2021 study fired tardigrades from a light-gas gun; survived up to ~900 m/s": ["https://www.livescience.com/tardigrades-survive-being-shot-gun.html", "https://www.smithsonianmag.com/smart-news/scientists-fired-water-bears-gun-test-their-survivability-upon-impact-180977784/"],
+ "Beresheet tardigrades most likely did not survive the crash": ["https://en.wikipedia.org/wiki/Beresheet", "https://www.bgr.com/science/tardigrades-moon-beresheet-crash/"]},
+ "trend": "HN 2026-12-07: Dehydrated tardigrades may be able to survive a millennium on Mars"}
