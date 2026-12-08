@@ -13,3 +13,4 @@ secrets/
 runs/**/measure/sheet_*.jpg
 renderer/public/*/voice*.wav
 renderer/public/hubble/
+out/
