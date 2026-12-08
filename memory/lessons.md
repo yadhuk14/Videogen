@@ -54,3 +54,9 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
 - Kai "riding" a fuselage: put his y on the fuselage top + the plane's bob, or he floats. Arrows sticking out toward the
   camera read as thin lines: shoot them from the side.
 - Uploaded scheduled 19:00 IST: https://youtube.com/shorts/hKiaqP1fwOg
+
+## 2026-12-08 — YouTube upload limit (Lake/Lottery/Pump batch)
+- The channel hit `uploadLimitExceeded` on the 11th upload within 24 h (10 succeeded 06:41–17:03 UTC). Treat the cap as ~10 per rolling 24 h:
+  never batch-upload more than ~8 Shorts in one day, and schedule next-day Shorts the evening before only if today's count is low.
+- A failed upload leaves publish/<id>.json committed; retry with `gh workflow run upload.yml -f id=<id>`. Commit publish JSONs you don't want uploaded yet with `[skip ci]`.
+- Lottery stills: put background people BEHIND the table facing +z; keep trucks/props inside the camera's frustum. Check with stills before rendering.
