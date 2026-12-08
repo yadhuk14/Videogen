@@ -6,7 +6,7 @@ publish.json: {"title", "description", "tags": [...], "privacy": "private"|"unli
 Always sets containsSyntheticMedia=true (AI disclosure), selfDeclaredMadeForKids=false, category 27 (Education).
 Note: a new, unaudited Google API project can only publish PRIVATE videos (YouTube locks them).
 """
-import argparse, json, os, sys, urllib.parse, urllib.request
+import argparse, json, os, sys, urllib.error, urllib.parse, urllib.request
 
 TOKEN_URL = "https://oauth2.googleapis.com/token"
 UPLOAD_URL = "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status"
@@ -20,7 +20,28 @@ def access_token():
         return json.load(r)["access_token"]
 
 
+def explain(e):
+    """print Google's error body (reason) instead of a bare HTTP code"""
+    try: print("Google says:", e.read().decode()[:2000], file=sys.stderr)
+    except Exception: pass
+
+
+def scopes(tok):
+    try:
+        with urllib.request.urlopen("https://oauth2.googleapis.com/tokeninfo?access_token=" + tok, timeout=30) as r:
+            return json.load(r).get("scope", "")
+    except Exception as e:
+        return f"(tokeninfo failed: {e})"
+
+
 def main():
+    try:
+        return run()
+    except urllib.error.HTTPError as e:
+        explain(e); raise
+
+
+def run():
     ap = argparse.ArgumentParser()
     ap.add_argument("video"); ap.add_argument("meta"); ap.add_argument("--out", default="upload_result.json")
     a = ap.parse_args()
@@ -35,6 +56,7 @@ def main():
                             "categoryId": str(meta.get("categoryId", 27)), "defaultLanguage": "en", "defaultAudioLanguage": "en"},
                 "status": status}
     tok = access_token()
+    print("token scopes:", scopes(tok))
     size = os.path.getsize(a.video)
     init = urllib.request.Request(UPLOAD_URL, json.dumps(resource).encode(), method="POST", headers={
         "Authorization": f"Bearer {tok}", "Content-Type": "application/json; charset=UTF-8",
