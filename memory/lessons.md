@@ -41,3 +41,9 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
 - User scripts can carry wrong numbers: "285 sextillion jumpers for 1 m/s" was ~10x off (Allain: 2.6e-13 m/s per 7e9 jumpers -> ~2.7e22). Check the maths, correct it, tell the user.
 - A 150-word user script needs cutting to ~80 words for a 25 s cut (Kokoro bm_george 1.32 -> 3.3 words/s).
 - InstancedMesh crowds (4 colours x ~1000) render fine with ink + twoTone; whole build + render ≈ 1 h.
+
+## 2026-12-08 GiantDrop (user script, xkcd What If #12, 22.5 s)
+- Built from paperJet in ~1 h: 3 sets in one world far apart (farm / lab at x=300 / stage at x=600), toggled per beat.
+- 9:16 framing again: Kai fell off-frame in 3 of 5 sets on the first stills pass; place him on the camera's sight line
+  (horizontal half-width ~0.25 x distance at fov 46). Spray/flood geometry can hide Kai: cap the flood radius short of him.
+- Uploaded scheduled 20:00 IST: https://youtube.com/shorts/BlfregweA90 (same slot as earth-jump, user's choice).
