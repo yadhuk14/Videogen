@@ -12,7 +12,8 @@ full unless asked.
 - `renderer/scripts/chunks.mjs`: frame-range matrix for the parallel render.
 - `audio/`: synthesized SFX + original score + mix (from the skill).
 - `tools/`: deterministic helpers (trends, TTS, voice clean-up, measure, upload, analytics).
-- `memory/brain.db` + `memory/lessons.md`: long-term memory. Read `lessons.md` every run.
+- `memory/brain.db` + `memory/lessons.md` + `memory/playbook.md`: long-term memory. Read `lessons.md` AND
+  `playbook.md` (growth playbook: idea picking, hook, structure, formats, metrics) every run.
 - `runs/<date>/<slug>/`: everything one Short produced.
 - `style/`: OUR house style bible + numeric targets. `style/themes/TemplateC.dc.html` = the user's Theme C design file:
   THE reference for palette, characters, sets, transitions and caption style. Code: `renderer/src/theme/`
@@ -22,6 +23,8 @@ full unless asked.
 ## Rules
 - Follow `.claude/skills/cartoon-3d-short/SKILL.md` for the build. Use its references for the LOOK only:
   never copy a reference channel's scripts, characters, shots or topics, never name it, never publish its frames.
+- Hook: the first 1-2 s SHOW the strangest thing (visual + paradox line), never a question card on a calm shot.
+  Prefer the playbook formats (true surprising stories, escalating builds where every fix makes a new problem).
 - Story formula: one-line paradox hook → setting → 3-4 escalating beats → snap → deadpan double line →
   one-idea explanation via an everyday analogy ("You see…" or a variant; vary it) → consequence → callback twist.
   ~3.7 words/s, **10-25 s**, no dead air. English only. **Full word-synced captions** (paper caption boxes,

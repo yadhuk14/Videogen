@@ -11,9 +11,9 @@ stop, tell the user (PushNotification / final message) why, and upload nothing.
    do) if a `publish/*.json` already has `publishAt` equal to this slot.
 0b. **Repo + setup.** If `/home/user/shorts-factory` (or any checkout of `yadhuk14/Videogen`) is missing, attach it with
    add_repo(owner "yadhuk14", repo "Videogen", access "push") and clone it to `/home/user/shorts-factory`. Then
-   `bash tools/setup_session.sh` (pip deps, Kokoro voices, renderer npm). Read `CLAUDE.md` and `memory/lessons.md`.
+   `bash tools/setup_session.sh` (pip deps, Kokoro voices, renderer npm). Read `CLAUDE.md`, `memory/lessons.md` and `memory/playbook.md`.
    GitHub API: REST only (`gh api ...`); GraphQL `gh` commands (`gh workflow run`, `gh release download`) fail here.
-1. **Topic.** `python tools/fetch_trends.py --out /tmp/trends.json`. Pick a trend that leads to an *absurd but true*
+1. **Topic** (use `memory/playbook.md`: curiosity gap, one of its formats, our channel promise). `python tools/fetch_trends.py --out /tmp/trends.json`. Pick a trend that leads to an *absurd but true*
    story (history / science / tech / space). Skip anything in `publish/*.json` or `runs/*/` already, anything on the
    CLAUDE.md blocklist, and stories big channels have done. Wikipedia is blocked for curl here: read it with the
    web-fetch agent; get the second source with WebSearch. Every claim ≥2 sources → `runs/<date>/<slug>/sources.json`.
@@ -39,4 +39,4 @@ stop, tell the user (PushNotification / final message) why, and upload nothing.
    Commit + push → `upload.yml` uploads it scheduled. Poll the upload run and read the video URL from its log.
 8. **Tell the user.** SendUserFile the MP4 (status proactive) with the title, the youtube.com/shorts link and the
    publish time, and say they can cancel it in YouTube Studio before then. Append any new lesson to
-   `memory/lessons.md`, commit, push.
+   `memory/lessons.md`; if analytics for Shorts published ≥48 h ago are available, record their metrics (playbook list), commit, push.
