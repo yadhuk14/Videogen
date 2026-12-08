@@ -9,3 +9,7 @@ secrets/
 # Reference frames/sheets from the skill are screenshots of another channel: style study only, never published.
 .claude/skills/cartoon-3d-short/references/frames/
 .claude/skills/cartoon-3d-short/references/sheets/
+# generated, reproducible: QA contact sheets and per-video voice tracks (mix.wav is committed for cloud renders)
+runs/**/measure/sheet_*.jpg
+renderer/public/*/voice*.wav
+renderer/public/hubble/

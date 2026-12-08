@@ -1,0 +1,632 @@
+{
+ "date": "2026-12-05",
+ "sources": {
+  "wikipedia": "FAILED: HTTPError: HTTP Error 404: Not Found",
+  "bbc": 80,
+  "hn": 30
+ },
+ "count": 93,
+ "candidates": [
+  {
+   "source": "bbc/top",
+   "title": "UK to provide more Storm Shadow missiles to Ukraine as Zelensky meets PM and Prince William",
+   "summary": "It marks the Ukrainian president's first official audience with the Prince of Wales.",
+   "url": "https://www.bbc.co.uk/news/articles/cwm2m90e470zo?at_medium=RSS&at_campaign=rss",
+   "score": 40
+  },
+  {
+   "source": "bbc/top",
+   "title": "Zelensky comes to UK with 'stark warning' on Russia",
+   "summary": "It comes as Andy Burnham announces a new package of long-range missiles for Ukraine.",
+   "url": "https://www.bbc.co.uk/news/videos/ckvg201xz731o?at_medium=RSS&at_campaign=rss",
+   "score": 39
+  },
+  {
+   "source": "bbc/top",
+   "title": "Football regulator investigating senior Man City officials",
+   "summary": "BBC Sport looks at the nine Manchester City officials who the independent commission found played a central role in the club's financial breaches.",
+   "url": "https://www.bbc.co.uk/sport/football/articles/c6pv9x1yzwlzo?at_medium=RSS&at_campaign=rss",
+   "score": 38
+  },
+  {
+   "source": "bbc/top",
+   "title": "Eisenkot in talks to broaden coalition ahead of vote that would unseat Netanyahu as Israel PM",
+   "summary": "Gadi Eisenkot has been negotiating with former coalition partners of Benjamin Netanyahu for weeks.",
+   "url": "https://www.bbc.co.uk/news/articles/cmp3e89w1k08o?at_medium=RSS&at_campaign=rss",
+   "score": 37
+  },
+  {
+   "source": "bbc/top",
+   "title": "Israel is on the verge of a new government. What next?",
+   "summary": "Gadi Eisenkot says he is ready to form the next government, but there are still a number of hurdles to clear.",
+   "url": "https://www.bbc.co.uk/news/articles/cmkgv00kdye3o?at_medium=RSS&at_campaign=rss",
+   "score": 36
+  },
+  {
+   "source": "bbc/top",
+   "title": "Nasa publishes first images of the Universe from new space telescope",
+   "summary": "Take a look at the first photos captured by Nasa's super-powerful Nancy Grace Roman telescope of our Universe. ",
+   "url": "https://www.bbc.co.uk/news/articles/cq782zn2p104o?at_medium=RSS&at_campaign=rss",
+   "score": 35
+  },
+  {
+   "source": "bbc/top",
+   "title": "Banksy tribute to Michael Caine appears in London",
+   "summary": "The graffiti has appeared on a brick wall just off Whitehall and uses two security cameras for eyes.",
+   "url": "https://www.bbc.co.uk/news/articles/cqy7r1j3xxrro?at_medium=RSS&at_campaign=rss",
+   "score": 34
+  },
+  {
+   "source": "bbc/top",
+   "title": "New IRA suspected to have sent letter bomb to army barracks in England",
+   "summary": "Two further \"suspicious\" items are also being examined after being found at the barracks on Monday, counter terrorism police said.",
+   "url": "https://www.bbc.co.uk/news/articles/c65y1xjnz9xyo?at_medium=RSS&at_campaign=rss",
+   "score": 33
+  },
+  {
+   "source": "bbc/top",
+   "title": "Girl, 16, died from neck compression, inquest told",
+   "summary": "Wania Islam was found unresponsive at her home address in Newham on 27 November, the inquest hears.",
+   "url": "https://www.bbc.co.uk/news/articles/cw782rz829ymo?at_medium=RSS&at_campaign=rss",
+   "score": 32
+  },
+  {
+   "source": "bbc/top",
+   "title": "The Odyssey leads Golden Globe nominations as Hollywood awards race kicks off",
+   "summary": "Zendaya, Anne Hathaway and Robert Pattinson are among the stars nominated for acting awards.",
+   "url": "https://www.bbc.co.uk/news/articles/c6kg7wk2mwy3o?at_medium=RSS&at_campaign=rss",
+   "score": 31
+  },
+  {
+   "source": "bbc/top",
+   "title": "Arrest after two men died in Channel crossing",
+   "summary": "A man is arrested after two people died attempting to cross the English Channel.",
+   "url": "https://www.bbc.co.uk/news/articles/ckge308pl3v8o?at_medium=RSS&at_campaign=rss",
+   "score": 30
+  },
+  {
+   "source": "bbc/top",
+   "title": "Man Utd drawn away to Chelsea in FA Cup third round",
+   "summary": "Manchester United drawn away to Chelsea in the third round of the FA Cup - one of six all-Premier League ties.",
+   "url": "https://www.bbc.co.uk/sport/football/articles/cm792j5y2vdvo?at_medium=RSS&at_campaign=rss",
+   "score": 29
+  },
+  {
+   "source": "bbc/top",
+   "title": "The unexpected and surprising details in the 958-page Man City document",
+   "summary": "The independent commission's report into Manchester City's financial breaches stretched over 958 pages - and hidden within it are some startling details.",
+   "url": "https://www.bbc.co.uk/sport/football/articles/ckvg241m46y5o?at_medium=RSS&at_campaign=rss",
+   "score": 28
+  },
+  {
+   "source": "bbc/top",
+   "title": "Eisenkot's plan could make him Israel's next PM - but it's a gamble",
+   "summary": "The divided parliament must approve Gadi Eisenkot's new government in a precarious confidence vote in the next seven days.",
+   "url": "https://www.bbc.co.uk/news/articles/c6n839em4570o?at_medium=RSS&at_campaign=rss",
+   "score": 27
+  },
+  {
+   "source": "bbc/top",
+   "title": "What do Australian teenagers think of the social media ban one year on?",
+   "summary": "The BBC spoke to teenagers in Sydney and Brisbane, to hear if they think the under-16s social media ban has worked, one year on from its implementation.",
+   "url": "https://www.bbc.co.uk/news/videos/cwy7r1y5k0vvo?at_medium=RSS&at_campaign=rss",
+   "score": 26
+  },
+  {
+   "source": "bbc/top",
+   "title": "Why reading to kids can boost their life chances",
+   "summary": "Parents tell BBC News how a reading project is helping their children's chances of a healthy future.",
+   "url": "https://www.bbc.co.uk/news/articles/cq9vwj3ex9d0o?at_medium=RSS&at_campaign=rss",
+   "score": 25
+  },
+  {
+   "source": "bbc/top",
+   "title": "Rapper Nemzzz on holding on to his Mancunian roots on a global stage",
+   "summary": "The 22-year-old's in the middle of a world tour and his track with Travis Scott is in Grand Theft Auto 6.",
+   "url": "https://www.bbc.co.uk/news/articles/c6p3e8nx32l2o?at_medium=RSS&at_campaign=rss",
+   "score": 24
+  },
+  {
+   "source": "bbc/top",
+   "title": "What we know about New York subway killing of chef Liang Jie Cai",
+   "summary": "Three teenagers have been charged over the fatal beating of the Chinese immigrant on a subway platform. ",
+   "url": "https://www.bbc.co.uk/news/articles/cj5y175vxe9ko?at_medium=RSS&at_campaign=rss",
+   "score": 23
+  },
+  {
+   "source": "bbc/top",
+   "title": "The six 2026 champions who make up shortlist for Sports Personality of the Year",
+   "summary": "Six contenders are shortlisted for the BBC's Sports Personality of the Year award, which will be announced on 13 December.",
+   "url": "https://www.bbc.co.uk/sport/articles/cqn70kp7d331o?at_medium=RSS&at_campaign=rss",
+   "score": 22
+  },
+  {
+   "source": "bbc/top",
+   "title": "Belgian murderer swaps clothes with daughter to escape prison",
+   "summary": "Jessica Lancini was serving 30 years in prison near Brussels for the murder of her ex-husband in 2019.",
+   "url": "https://www.bbc.co.uk/news/articles/cw23j99l87y8o?at_medium=RSS&at_campaign=rss",
+   "score": 21
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Why are data centres such a big deal in Scotland?",
+   "summary": "At least 23 huge data centres are planned in Scotland, causing significant concern for campaigners.",
+   "url": "https://www.bbc.co.uk/news/articles/c6qxv55882z1o?at_medium=RSS&at_campaign=rss",
+   "score": 39
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Otters returning to Welsh rivers after 50 years",
+   "summary": "Recovery is driven by legal protections, reduced pollution and wider conservation, an environmental body says.",
+   "url": "https://www.bbc.co.uk/news/videos/cwx2e37m525lo?at_medium=RSS&at_campaign=rss",
+   "score": 38
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Otters make 'remarkable' return to rivers after 50 years",
+   "summary": "Recovery is driven by legal protections, reduced pollution and wider conservation, an environmental body says.",
+   "url": "https://www.bbc.co.uk/news/articles/cm5y1vzgd3gdo?at_medium=RSS&at_campaign=rss",
+   "score": 37
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Five celestial events to look out for this winter",
+   "summary": "Meteor showers, supermoons and a comet are amongst the celestial events to look out for this winter.",
+   "url": "https://www.bbc.co.uk/weather/articles/cr15e70gwe20o?at_medium=RSS&at_campaign=rss",
+   "score": 36
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Meet the goats soft-launching Scottish-grown cashmere ",
+   "summary": "A herd of goats on an Angus farm is helping bring Scottish-grown cashmere back to life.",
+   "url": "https://www.bbc.co.uk/news/articles/cr4g1gx9d477o?at_medium=RSS&at_campaign=rss",
+   "score": 35
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "'An extraordinary year' for UK weather ",
+   "summary": "While November was the first colder-than-average month since January, temperatures for most of the year have been much higher than normal.",
+   "url": "https://www.bbc.co.uk/news/videos/cq1md7drlrz3o?at_medium=RSS&at_campaign=rss",
+   "score": 34
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "From floods to wildfires, how El Niño is driving severe weather around the world",
+   "summary": "The strongest El Niño on record is helping to drive extremes of weather around the world as Ben Rich explains.",
+   "url": "https://www.bbc.co.uk/weather/articles/cvlyj1px1kggo?at_medium=RSS&at_campaign=rss",
+   "score": 33
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Two people and dog rescued from fast moving floodwaters in Arizona",
+   "summary": "Video shows firefighters extending a ladder over the rushing floodwaters as the occupants of the vehicle escape through the sunroof.",
+   "url": "https://www.bbc.co.uk/news/videos/c6lywzeeryxyo?at_medium=RSS&at_campaign=rss",
+   "score": 32
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "'I can't go home', Nepal flood survivor recalls",
+   "summary": "Laxmi Pandey told BBC Verify she believed she would die as floodwaters swept around her family's home.",
+   "url": "https://www.bbc.co.uk/news/videos/cj5y15zz9kp2o?at_medium=RSS&at_campaign=rss",
+   "score": 31
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Dolphin sightings hit record levels off west coast of Scotland",
+   "summary": "Common dolphins are also now the most frequently recorded cetacean – the collective name for whales, dolphins and porpoise - for the first time in the Hebrides.",
+   "url": "https://www.bbc.co.uk/news/videos/c64gn3jd7gglo?at_medium=RSS&at_campaign=rss",
+   "score": 30
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Refinery closing 'proves' Scotland needs carbon capture, says new boss ",
+   "summary": "The new owners of Scotland's Acorn carbon capture and storage project say it could re-industrialise areas.",
+   "url": "https://www.bbc.co.uk/news/articles/c933g8e8zpzro?at_medium=RSS&at_campaign=rss",
+   "score": 29
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "The survivor who still can't go home 100 days after Nepal flood",
+   "summary": "Laxmi Pandey and her family were filmed huddled on their balcony during the flood that swept through the Nepal-Tibet border in August.",
+   "url": "https://www.bbc.co.uk/news/videos/cm2d975e95wgo?at_medium=RSS&at_campaign=rss",
+   "score": 28
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Curlews have record year despite extreme weather",
+   "summary": "Numbers of curlew have declined due to decades of habitat loss and changes in farming practices.",
+   "url": "https://www.bbc.co.uk/news/articles/crjeq1wnwnj0o?at_medium=RSS&at_campaign=rss",
+   "score": 24
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Rare butterfly's future 'can't be taken for granted'",
+   "summary": "Experts warn the survival of Britain's swallowtail butterfly is under threat.",
+   "url": "https://www.bbc.co.uk/news/articles/cvkg5lpgwnwxo?at_medium=RSS&at_campaign=rss",
+   "score": 23
+  },
+  {
+   "source": "bbc/science_and_environment",
+   "title": "Elon Musk's Tesla and SpaceX call off talks over mega-merger",
+   "summary": "A combination of the two companies would have marked one of the largest mergers in history.",
+   "url": "https://www.bbc.co.uk/news/articles/cmq5v9qpz638o?at_medium=RSS&at_campaign=rss",
+   "score": 21
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Nvidia shares fall further as Huang's affair delays financial filing",
+   "summary": "The chipmaker said those weaknesses related to Huang's affair and other policy violations.",
+   "url": "https://www.bbc.co.uk/news/articles/cmvg2ljp9lrdo?at_medium=RSS&at_campaign=rss",
+   "score": 40
+  },
+  {
+   "source": "bbc/technology",
+   "title": "OpenAI boss says US government wants closer ties with AI firms over security risks",
+   "summary": "The comments follow a statement by OpenAI and Anthropic that their AI models found flaws in security systems.",
+   "url": "https://www.bbc.co.uk/news/articles/c60mdjxzvrero?at_medium=RSS&at_campaign=rss",
+   "score": 39
+  },
+  {
+   "source": "bbc/technology",
+   "title": "India wants to be a chip powerhouse. What's standing in its way?",
+   "summary": "Despite a government push, catching up with Taiwan or South Korea will take time, say experts.",
+   "url": "https://www.bbc.co.uk/news/articles/c54gn3mwgx8no?at_medium=RSS&at_campaign=rss",
+   "score": 38
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Hits, misses and hidden gems - the games that made 2026",
+   "summary": "These are the games that caught our attention, and what they told us about the wider video game industry.",
+   "url": "https://www.bbc.co.uk/news/articles/cwm25d75l8gro?at_medium=RSS&at_campaign=rss",
+   "score": 37
+  },
+  {
+   "source": "bbc/technology",
+   "title": "OpenAI and Anthropic say their discovery prompted US encryption warning",
+   "summary": "The two firms say they identified weaknesses in security systems and disclosed this to the National Security Agency.",
+   "url": "https://www.bbc.co.uk/news/articles/ckreg03197ygo?at_medium=RSS&at_campaign=rss",
+   "score": 36
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Keep AI under human control or risk extinction, Anthropic investor warns",
+   "summary": "Billionaire Jaan Tallinn tells the BBC if governments do not act on Artifical Intelligence he expects \"human extinction in the next few years\".",
+   "url": "https://www.bbc.co.uk/news/articles/c6wy48yv4xw7o?at_medium=RSS&at_campaign=rss",
+   "score": 35
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Anthropic investor warns of 'human extinction' threat from AI",
+   "summary": "Billionaire Skype co-founder and Anthropic investor Jaan Tallinn told the BBC that governments are not braced for the true impact of AI and they must take steps to regulate it.",
+   "url": "https://www.bbc.co.uk/news/videos/cw20x41m4n82o?at_medium=RSS&at_campaign=rss",
+   "score": 34
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Meet the face behind a viral AI chatbot",
+   "summary": "An AI chatbot modelled on a real person has gone viral - with some clips of its interactions being viewed more than 70 million times.",
+   "url": "https://www.bbc.co.uk/news/videos/cm7427nlk0yko?at_medium=RSS&at_campaign=rss",
+   "score": 33
+  },
+  {
+   "source": "bbc/technology",
+   "title": "The biggest revelations of Jensen Huang's week in Washington",
+   "summary": "The Nvidia boss was questioned for many hours by lawmakers in public and private hearings.",
+   "url": "https://www.bbc.co.uk/news/articles/cw1l0r63np6qo?at_medium=RSS&at_campaign=rss",
+   "score": 32
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Nvidia shares tumble and US markets slide on ongoing AI concerns",
+   "summary": "Several key issues in the tech and AI were weighing on investors, driving down key AI shares and broader US markets.",
+   "url": "https://www.bbc.co.uk/news/articles/cqgm340l8x41o?at_medium=RSS&at_campaign=rss",
+   "score": 31
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Tech giants agree to 10 rules for AI development after meeting with the King",
+   "summary": "The Dumfries House Principles focus on responsibility and human-centred AI after meeting with tech leaders.",
+   "url": "https://www.bbc.co.uk/news/articles/cq4gnw481y3mo?at_medium=RSS&at_campaign=rss",
+   "score": 30
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+   "summary": "The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling,  his affair with an alleged Chinese spy and national security concerns.",
+   "url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+   "score": 29
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Game companies told to do more to protect children from loot boxes",
+   "summary": "The government says agreements with game companies are not working, but stops short of legislation.",
+   "url": "https://www.bbc.co.uk/news/articles/cq98xjre6jeno?at_medium=RSS&at_campaign=rss",
+   "score": 28
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Tech Life",
+   "summary": "How the Nvidia story could impact women in tech. Plus Reddit’s COO on AI and anonymity.",
+   "url": "https://www.bbc.co.uk/sounds/play/w3ct8jyy?at_medium=RSS&at_campaign=rss",
+   "score": 27
+  },
+  {
+   "source": "bbc/technology",
+   "title": "Tech Now",
+   "summary": "The high-altitude balloons being deployed to power more accurate weather forecasts.",
+   "url": "https://www.bbc.co.uk/iplayer/episode/m0035ckw?at_medium=RSS&at_campaign=rss",
+   "score": 23
+  },
+  {
+   "source": "bbc/world",
+   "title": "New stained-glass windows unveiled in Notre-Dame Cathedral",
+   "summary": "The new windows replace windows from the 1860s, which were undamaged by the 2019 fire that destroyed much of the cathedral.",
+   "url": "https://www.bbc.co.uk/news/articles/cmd71jr7p5qzo?at_medium=RSS&at_campaign=rss",
+   "score": 35
+  },
+  {
+   "source": "bbc/world",
+   "title": "White House uses $300m in settlement funds for Trump's DC projects",
+   "summary": "Vice-President JD Vance says the money is being used to \"benefit\" the American people but some experts are questioning the move.",
+   "url": "https://www.bbc.co.uk/news/articles/cwj05vd72g18o?at_medium=RSS&at_campaign=rss",
+   "score": 34
+  },
+  {
+   "source": "bbc/world",
+   "title": "Search for MH370 plane which vanished 12 years ago resumes as families cling to hope",
+   "summary": "The Malaysia Airlines jet vanished in 2014, sparking one of the largest search operations in aviation history.",
+   "url": "https://www.bbc.co.uk/news/articles/cmz9d05ypvzqo?at_medium=RSS&at_campaign=rss",
+   "score": 33
+  },
+  {
+   "source": "bbc/world",
+   "title": "Former South African football star found murdered in Johannesburg",
+   "summary": "Mngomeni's wife raised the alarm on his disappearance after she was unable to reach him.",
+   "url": "https://www.bbc.co.uk/news/articles/ckg5r44qr111o?at_medium=RSS&at_campaign=rss",
+   "score": 32
+  },
+  {
+   "source": "bbc/world",
+   "title": "One of last WW2 Navajo Code Talkers dies",
+   "summary": "Thomas Begay was one of hundreds of Navajo men who used their language to create and deploy a code the Japanese could not crack.",
+   "url": "https://www.bbc.co.uk/news/articles/cqvg20m43ld3o?at_medium=RSS&at_campaign=rss",
+   "score": 30
+  },
+  {
+   "source": "bbc/world",
+   "title": "Germany's 'White Tiger' online predator sentenced to over nine years",
+   "summary": "The defendant was accused of multiple crimes online, including coercing a 13-year-old to take his own life while live-streaming.",
+   "url": "https://www.bbc.co.uk/news/articles/cjx2rvdd3w3yo?at_medium=RSS&at_campaign=rss",
+   "score": 29
+  },
+  {
+   "source": "bbc/world",
+   "title": "Fighter jet downed near Hormuz was 'friendly fire' incident, US military says",
+   "summary": "The pilot ejected and was rescued by a drone boat after the F-16 fighter jet was accidentally targeted by another US aircraft.",
+   "url": "https://www.bbc.co.uk/news/articles/cje39dnq1lplo?at_medium=RSS&at_campaign=rss",
+   "score": 27
+  },
+  {
+   "source": "bbc/world",
+   "title": "Nigeria declared free of Ebola after 42-day monitoring period",
+   "summary": "The only confirmed case was a 42-year-old Ugandan woman who travelled to Nigeria with her Swiss diplomat husband.",
+   "url": "https://www.bbc.co.uk/news/articles/c8e39dwndrelo?at_medium=RSS&at_campaign=rss",
+   "score": 26
+  },
+  {
+   "source": "bbc/world",
+   "title": "New 23-hour-a-day Wall Street trading kicks off",
+   "summary": "Investors in key Asian financial hubs can now more easily trade US shares during their own working day.",
+   "url": "https://www.bbc.co.uk/news/articles/cm7025epy6n3o?at_medium=RSS&at_campaign=rss",
+   "score": 25
+  },
+  {
+   "source": "bbc/world",
+   "title": "South Africa's ports face fresh disruption after cyber threat",
+   "summary": "The threat has been contained but it will likely add more pressure to a struggling port network.",
+   "url": "https://www.bbc.co.uk/news/articles/c3y0x1q0yl8go?at_medium=RSS&at_campaign=rss",
+   "score": 24
+  },
+  {
+   "source": "bbc/world",
+   "title": "Iran says women can ride motorcycles - but only if they wear a hijab",
+   "summary": "Tehran has launched a programme allowing women to receive a motorcycle licence - with conditions from police.",
+   "url": "https://www.bbc.co.uk/news/articles/cm9d74128nzpo?at_medium=RSS&at_campaign=rss",
+   "score": 23
+  },
+  {
+   "source": "bbc/world",
+   "title": "Pakistan accuses India's spy agency of masterminding copper mine attack",
+   "summary": "India has rejected claims of its involvement in the attack, which saw eight killed, as \"baseless\".",
+   "url": "https://www.bbc.co.uk/news/articles/c60rkxvdvp54o?at_medium=RSS&at_campaign=rss",
+   "score": 22
+  },
+  {
+   "source": "bbc/world",
+   "title": "French presidential hopeful Le Pen joins Italy's Meloni for right-wing festival",
+   "summary": "Le Pen, a one-time ally of Meloni, met privately with the Italian prime minister before the event.\n",
+   "url": "https://www.bbc.co.uk/news/articles/c83vge4n64qyo?at_medium=RSS&at_campaign=rss",
+   "score": 21
+  },
+  {
+   "source": "hn",
+   "title": "Thank You HN: Six Years of Mathematics",
+   "score": 252,
+   "url": "https://news.ycombinator.com/item?id=50798828"
+  },
+  {
+   "source": "hn",
+   "title": "Cohere Transcribe 2: Open-Weight Speech Recognition",
+   "score": 76,
+   "url": "https://cohere.com/blog/transcribe-2"
+  },
+  {
+   "source": "hn",
+   "title": "They are vibecoding in the field",
+   "score": 268,
+   "url": "https://fig.blue/posts/they-are-vibecoding-in-the-field/"
+  },
+  {
+   "source": "hn",
+   "title": "Disruption with GitHub Actions",
+   "score": 60,
+   "url": "https://www.githubstatus.com/incidents/53t083fsgv4t"
+  },
+  {
+   "source": "hn",
+   "title": "Small acts of kindness matter more than you think (2023)",
+   "score": 156,
+   "url": "https://www.vox.com/even-better/23670005/small-acts-kindness-matter-liking-gap"
+  },
+  {
+   "source": "hn",
+   "title": "GitHub needs collective moderation primitives",
+   "score": 146,
+   "url": "https://blog.yossarian.net/2026/12/07/github-needs-collective-moderation-primitives"
+  },
+  {
+   "source": "hn",
+   "title": "Xbox CLI",
+   "score": 89,
+   "url": "https://github.com/xbox/cli/blob/main/docs/README.md"
+  },
+  {
+   "source": "hn",
+   "title": "Critical Vulnerability Chain in TeamViewer Clients",
+   "score": 486,
+   "url": "https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/"
+  },
+  {
+   "source": "hn",
+   "title": "Exit Signs: A Deep Dive into the Backhaul Infrastructure of Residential Proxies",
+   "score": 136,
+   "url": "https://arxiv.org/abs/2612.07426"
+  },
+  {
+   "source": "hn",
+   "title": "Lawmakers Probe Data Security at ID Verification Firms",
+   "score": 132,
+   "url": "https://krebsonsecurity.com/2026/12/lawmakers-probe-data-security-at-id-verification-firms/"
+  },
+  {
+   "source": "hn",
+   "title": "P-256, Workhorse Elliptic Curve, Dies at 29",
+   "score": 213,
+   "url": "https://www.int08h.com/post/p-256-obituary/"
+  },
+  {
+   "source": "hn",
+   "title": "Show HN:GVX - Unprivileged Linux Containers via gVisor (macOS, Windows, Android)",
+   "score": 22,
+   "url": "https://github.com/gfire-sigs/gvx"
+  },
+  {
+   "source": "hn",
+   "title": "OpenRouter has GPT-4 and GPT-3.5 endpoints but they go to GPT-4.1 mini/4o",
+   "score": 12,
+   "url": "https://bsky.app/profile/emollick.bsky.social/post/3n3wtotp3ps2d"
+  },
+  {
+   "source": "hn",
+   "title": "Converge (YC S23) is hiring a product engineer (NYC)",
+   "score": 1,
+   "url": "https://www.runconverge.com/careers/product-engineer"
+  },
+  {
+   "source": "hn",
+   "title": "No Internet, No Problem: LoRa for an Off-Grid Alpine Hut",
+   "score": 440,
+   "url": "https://www.jakobmaier.at/posts/off-grid-lora-in-the-alps/"
+  },
+  {
+   "source": "hn",
+   "title": "Tesla and SpaceX end talks over merger",
+   "score": 268,
+   "url": "https://www.ft.com/content/28e30186-b30d-43b6-bb07-c03611ba39b2"
+  },
+  {
+   "source": "hn",
+   "title": "A Better UTF-8 Automaton",
+   "score": 39,
+   "url": "https://orlp.net/blog/utf8-dfa/"
+  },
+  {
+   "source": "hn",
+   "title": "Materia-UI: A Final Fantasy VII UI component library",
+   "score": 648,
+   "url": "https://www.materia-ui.com/"
+  },
+  {
+   "source": "hn",
+   "title": "If you use Tokio, you should override the default allocator",
+   "score": 126,
+   "url": "https://dial9-rs.github.io/blog/allocator-contention-in-a-tokio-service/"
+  },
+  {
+   "source": "hn",
+   "title": "Security Incident Follow-Up",
+   "score": 19,
+   "url": "https://hex.pm/blog/security-incident-follow-up"
+  },
+  {
+   "source": "hn",
+   "title": "Bento: Take Software Apart",
+   "score": 131,
+   "url": "https://takeitapart.app/"
+  },
+  {
+   "source": "hn",
+   "title": "So all software is free as in money now?",
+   "score": 385,
+   "url": "https://matduggan.com/so-all-software-is-free-as-in-money-now/"
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: Is Learning a Waste of Time?",
+   "score": 96,
+   "url": "https://news.ycombinator.com/item?id=50797973"
+  },
+  {
+   "source": "hn",
+   "title": "Android 17 running in a browser tab on Linux compiled to WebAssembly (unkernel)",
+   "score": 279,
+   "url": "https://wasmdroid.dev/"
+  },
+  {
+   "source": "hn",
+   "title": "Little Snitch 7 is available",
+   "score": 193,
+   "url": "https://www.obdev.at/products/littlesnitch/index.html"
+  },
+  {
+   "source": "hn",
+   "title": "NSF – Accelerated Bachelor's to PhD (AccelPhD)",
+   "score": 54,
+   "url": "https://www.nsf.gov/funding/opportunities/accelphd-accelerated-bachelors-phd"
+  },
+  {
+   "source": "hn",
+   "title": "ASCII Validation from 2.5 to 114 GB/s with SIMD",
+   "score": 52,
+   "url": "https://modulovalue.com/blog/vectorizing-ascii-decoding/"
+  },
+  {
+   "source": "hn",
+   "title": "The Flattening of Culture Enters the A.I. Era",
+   "score": 145,
+   "url": "https://www.newyorker.com/culture/infinite-scroll/the-flattening-of-culture-enters-the-ai-era"
+  },
+  {
+   "source": "hn",
+   "title": "Ask HN: Were you notified by DoorDash about its 274M-account data breach?",
+   "score": 467,
+   "url": "https://news.ycombinator.com/item?id=50795410"
+  },
+  {
+   "source": "hn",
+   "title": "The smooth 4D Poincaré conjecture is false",
+   "score": 141,
+   "url": "https://kim-em.github.io/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/"
+  }
+ ]
+}
