@@ -1,0 +1,5 @@
+{"claims": {
+ "fuel nozzle auto shut-off is purely mechanical (no electronics): venturi suction draws air in through a small sensing hole at the spout tip, up a thin tube": ["https://www.hagerty.com/media/maintenance-and-tech/how-the-venturi-effect-enables-gas-pump-shutoffs-and-carburetors/", "https://hackaday.com/2020/11/12/tech-hidden-in-plain-sight-gas-pumps", "https://www.mentalfloss.com/article/28113/how-gas-pump-knows-when-shut"],
+ "when fuel covers the hole the air stops, suction pulls the diaphragm, which trips a latch; a spring snaps the valve shut": ["https://www.scienceabc.com/pure-sciences/how-does-the-gas-pump-automatically-shut-off-when-the-tank-is-full.html", "https://abcnews.go.com/Technology/story?id=119483", "https://hackaday.com/2020/11/12/tech-hidden-in-plain-sight-gas-pumps"],
+ "invented 1939 (Richard Corson)": ["https://www.mentalfloss.com/article/28113/how-gas-pump-knows-when-shut", "https://www.hagerty.com/media/maintenance-and-tech/how-the-venturi-effect-enables-gas-pump-shutoffs-and-carburetors/"]},
+ "request": "user-approved idea for 2026-12-09 21:30 IST slot"}
