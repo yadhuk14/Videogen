@@ -1,0 +1,5 @@
+{"claims": {
+ "~8 billion people on Earth": ["https://www.un.org/en/global-issues/population", "https://www.worldometers.info/world-population/"],
+ "everyone jumping pushes Earth the opposite way (momentum conservation); recoil ~2.6e-13 m/s, less than an atom's width; Earth returns when they land": ["https://www.wired.com/2012/04/what-if-everyone-on-earth-jumped/", "https://www.livescience.com/33383-everyone-on-earth-jumping-at-once.html", "https://what-if.xkcd.com/8/"],
+ "Earth at 1 m/s needs ~2.7e22 (27 sextillion) jumpers: scaled from 2.6e-13 m/s per ~7e9 jumpers (Allain); Earth mass 5.97e24 kg": ["https://www.wired.com/2012/04/what-if-everyone-on-earth-jumped/", "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"]},
+ "request": "user script (earth jump); user's 285 sextillion corrected to ~27 sextillion per Allain's estimate"}
