@@ -15,3 +15,9 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
 - Real misses to watch: luma median .30 (blue/night beats run dark) and camera moving 47 % (freeze + holds).
 - Whisper drops/merges words ("1 .3mm"): make_captions.py aligns the script text so captions stay correct.
 - Panel split: render 3D into the top panel with camera.setViewOffset (no second canvas needed).
+
+## 2026-12-08 GitHub Actions render (repo yadhuk14/Videogen, public)
+- HubbleC (668 f, 1080x1920) in 20 chunks: chunks 2-4 min each, whole run 6 min (vs ~45 min in a 4-core session).
+  Cloud frames match local (mean abs diff ~2/255 = encoding noise). Always render finals on Actions.
+- Session API access is REST only (`gh api repos/...`); GraphQL-backed gh commands (`gh workflow run`, `gh release
+  download`) fail. Dispatch: POST actions/workflows/render.yml/dispatches; fetch: releases/assets/<id> with octet-stream.
