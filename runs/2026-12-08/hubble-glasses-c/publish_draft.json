@@ -1,0 +1,7 @@
+{
+ "release": "(filled in from the render release tag)",
+ "title": "NASA's billion-dollar telescope needed GLASSES 👓",
+ "description": "In 1990 the Hubble Space Telescope launched with a mirror polished to the wrong shape, all because one test lens was 1.3 mm out of place. In 1993 astronauts fitted corrective optics (COSTAR): Hubble's glasses. They're now in the Smithsonian.\n\nSources:\nhttps://en.wikipedia.org/wiki/Hubble_Space_Telescope\nhttps://en.wikipedia.org/wiki/STS-61\nhttps://en.wikipedia.org/wiki/Corrective_Optics_Space_Telescope_Axial_Replacement\n\nAnimated with code; narration is AI-generated.",
+ "tags": ["Hubble", "NASA", "space", "science", "history", "telescope", "space facts"],
+ "privacy": "private"
+}

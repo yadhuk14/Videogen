@@ -1,0 +1,42 @@
+# Uploads ONE approved Short to YouTube. Started by the Claude Code session only after the user's `/approve <id>`:
+# it commits publish/<id>.json ({release, title, description, tags, privacy}) and pushes; this workflow picks it up.
+# Secrets (repo Settings -> Secrets and variables -> Actions): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN.
+name: upload
+on:
+  push:
+    branches: [main]
+    paths: ["publish/*.json"]
+  workflow_dispatch:
+    inputs:
+      id: { description: "publish/<id>.json to upload", required: true }
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Find the publish request
+        id: req
+        run: |
+          if [ -n "${{ inputs.id }}" ]; then f="publish/${{ inputs.id }}.json";
+          else f=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- 'publish/*.json' | head -1); fi
+          test -n "$f" && test -f "$f" || { echo "no new publish/*.json"; exit 1; }
+          echo "file=$f" >> "$GITHUB_OUTPUT"
+          echo "release=$(jq -r .release "$f")" >> "$GITHUB_OUTPUT"
+      - name: Download the approved video from its render release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release download "${{ steps.req.outputs.release }}" --repo "${{ github.repository }}" --pattern final.mp4
+      - name: Upload to YouTube
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: |
+          python tools/upload_youtube.py final.mp4 "${{ steps.req.outputs.file }}" --out result.json
+          echo "### Uploaded: $(jq -r .url result.json) ($(jq -r .status.privacyStatus result.json))" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: upload-result, path: result.json }
