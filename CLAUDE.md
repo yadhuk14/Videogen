@@ -37,6 +37,8 @@ full unless asked.
   disasters with victims, anything unverifiable.
 - Measure, don't opine: QA verdicts cite numbers from `tools/measure` / `scripts/short_qa.py`.
 - Agent team: each build agent owns specific files in its own sandbox copy; merge with `scripts/bridge_merge.py`.
-- Nothing is uploaded without the user's explicit `/approve <id>`. Uploads set `containsSyntheticMedia=true`
-  and list sources in the description. First uploads are private.
+- Uploads need the user's approval. Standing approval (user, 2026-12-08): the daily scheduled runs
+  (`/make-short <slot>`; slots 10:00, 17:00, 21:30 IST) may upload as private with `publishAt` = the slot, and must send
+  the user the MP4 + link first so they can cancel in YouTube Studio. Anything else needs an explicit `/approve <id>`.
+  Uploads set `containsSyntheticMedia=true` and list sources in the description.
 - Log every gate result (`passed`, `score`, `reasons`) to `memory/brain.db`.
