@@ -26,9 +26,9 @@ const X0 = 300, X1 = 600, X2 = 900, X3 = 1200;
 const CONE = new THREE.ConeGeometry(1, 1, 12);
 
 const K: Key[] = [
-  { f: 0, pos: [0.6, 1.6, 7.2], look: [0, 0.9, 0], fov: 42 },
-  { f: T.first, pos: [0.3, 1.5, 6.2], look: [-0.2, 0.9, 0], fov: 42 },
-  { f: T.s1 - 1, pos: [0.2, 1.5, 5.9], look: [-0.2, 0.9, 0], fov: 42 },
+  { f: 0, pos: [0.6, 3.2, 7.6], look: [0, 0.7, -0.6], fov: 42 },
+  { f: T.first, pos: [0.4, 3.0, 6.8], look: [-0.1, 0.7, -0.6], fov: 42 },
+  { f: T.s1 - 1, pos: [0.3, 2.9, 6.5], look: [-0.1, 0.7, -0.6], fov: 42 },
   { f: T.s1, pos: [X0 + 0.5, 2.4, 7.6], look: [X0, 0.8, -0.5], fov: 44 },
   { f: T.dozen, pos: [X0 + 0.2, 2.2, 6.6], look: [X0, 0.8, -0.5], fov: 44 },
   { f: T.s2 - 1, pos: [X0 + 0.1, 2.1, 6.3], look: [X0, 0.8, -0.5], fov: 44 },
@@ -46,19 +46,27 @@ const K: Key[] = [
 function flames(parent: THREE.Object3D, n: number, spread: [number, number], seed = 0) {
   return Array.from({ length: n }, (_, i) => {
     const g = grp(parent, [(rnd(i, seed) - 0.5) * spread[0], 0, (rnd(i, seed + 1) - 0.5) * spread[1]]);
-    const o = mesh(CONE, flat("#ff6a1a"), g); o.scale.set(0.22, 0.8, 0.22); o.position.y = 0.4;
-    const y = mesh(CONE, flat(C.yellow), g); y.scale.set(0.12, 0.45, 0.12); y.position.y = 0.25; y.position.z = 0.06;
+    const r = mesh(BALL, flat("#ff6a1a"), g); r.scale.set(0.26, 0.2, 0.26); r.position.y = 0.16;
+    const rc = mesh(CONE, flat("#ff6a1a"), g); rc.scale.set(0.26, 0.75, 0.26); rc.position.y = 0.52;
+    const o = mesh(BALL, flat(C.yellow), g); o.scale.set(0.17, 0.14, 0.17); o.position.set(0, 0.13, 0.14);
+    const oc = mesh(CONE, flat(C.yellow), g); oc.scale.set(0.17, 0.45, 0.17); oc.position.set(0, 0.38, 0.14);
+    const y = mesh(BALL, flat("#fff4b0"), g); y.scale.set(0.08, 0.07, 0.08); y.position.set(0, 0.1, 0.26);
+    const yc = mesh(CONE, flat("#fff4b0"), g); yc.scale.set(0.08, 0.22, 0.08); yc.position.set(0, 0.24, 0.26);
+    if (i % 3 === 0) for (let k = 0; k < 3; k++) { const sm = mesh(BALL, lam({ color: "#3a3a3a" }), g); sm.userData.smoke = k; sm.scale.setScalar(0.18); }
     return g;
   });
 }
 function flicker(fl: THREE.Group[], t: number, amt: number) {
-  fl.forEach((g, i) => { const s = amt * (0.75 + 0.35 * Math.sin(t * 13 + i * 2.1) + 0.15 * Math.sin(t * 29 + i)); g.scale.set(Math.max(0.001, amt), Math.max(0.001, s), Math.max(0.001, amt)); g.visible = amt > 0.02; });
+  fl.forEach((g, i) => {
+    const s = amt * (0.8 + 0.3 * Math.sin(t * 13 + i * 2.1) + 0.12 * Math.sin(t * 29 + i)); g.scale.set(Math.max(0.001, amt), Math.max(0.001, s), Math.max(0.001, amt)); g.visible = amt > 0.02;
+    g.children.forEach((c) => { const k = c.userData.smoke; if (k === undefined) return; const u = (t * 0.5 + k / 3 + i * 0.13) % 1; c.position.set(0.15 * Math.sin(u * 6 + i), 1.0 + u * 1.6, 0); c.scale.setScalar(0.12 + 0.3 * u); });
+  });
 }
 
 function buildRiver(parent: THREE.Object3D, X: number, water: string, opt: { trestle?: boolean; factories?: boolean }) {
   const set = grp(parent, [X, 0, 0]);
   const riv = mesh(BOX, phong({ color: water, shininess: 60 }), set); riv.scale.set(30, 0.1, 4); riv.position.set(0, -0.05, -0.5);
-  for (const z of [-3.5, 2.4]) { const b = mesh(BOX, lam({ color: "#8a7a5a" }), set); b.scale.set(30, 0.5, 2); b.position.set(0, 0.0, z + (z < 0 ? 0 : 0.1)); }
+  for (const z of [-3.5, 2.4]) { const b = mesh(BOX, lam({ color: "#6f9a4a" }), set); b.scale.set(30, 0.5, 2); b.position.set(0, 0.0, z + (z < 0 ? 0 : 0.1)); }
   if (opt.trestle) {
     const tr = grp(set, [0, 0, -0.5]);
     const deck = mesh(BOX, lam({ color: "#5a3a22" }), tr); deck.scale.set(0.5, 0.18, 5); deck.position.set(-1.2, 2.2, 0);
@@ -90,9 +98,9 @@ const Inner: React.FC<{ f: number }> = ({ f }) => {
   const { camera, scene } = useThree();
   const W = useMemo(() => {
     const root = new THREE.Group();
-    const hook = buildRiver(root, 0, "#5a4a2a", { trestle: true, factories: true });
-    const hookFl = flames(hook.set, 22, [9, 2.6], 3); hookFl.forEach((g) => (g.position.z -= 0.5));
-    const day = buildRiver(root, X0, "#5a4a2a", { factories: true });
+    const hook = buildRiver(root, 0, "#2a2016", { trestle: true, factories: true });
+    const hookFl = flames(hook.set, 26, [8, 2.4], 3); hookFl.forEach((g) => (g.position.z -= 0.5));
+    const day = buildRiver(root, X0, "#4a3a22", { factories: true });
     const slick = mesh(new THREE.CircleGeometry(1, 40), phong({ color: "#140f0b", shininess: 120 }), day.set); slick.rotation.x = -Math.PI / 2; slick.position.set(0, 0.012, -1.1);
     const night = buildRiver(root, X1, "#3a3020", { trestle: true });
     const nFl = flames(night.set, 16, [3.5, 1.8], 7); nFl.forEach((g) => g.position.set(g.position.x - 1.0, 0, g.position.z - 0.4));
@@ -148,12 +156,12 @@ const Inner: React.FC<{ f: number }> = ({ f }) => {
   W.fishes.forEach((g, i) => { const u = ((fc * 0.022 + i / 3) % 1); g.position.set(-2.2 + i * 1.3 + u * 0.9, -0.1 + 1.3 * Math.sin(u * Math.PI), -0.6); g.rotation.z = lerp(0.9, -0.9, u); g.visible = beat === "payoff" && f >= T.s4 + 6 + i * 6; });
 
   // Kai
-  let kp: V3 = [1.6, 0.25, 2.4], ky = -0.45, kpose = {}, kexpr: string = "shock", ks = 0.9;
+  let kp: V3 = [1.1, 0.25, 2.5], ky = -0.45, kpose = {}, kexpr: string = "shock", ks = 0.9;
   if (beat === "hook") { kpose = f < T.first ? { armL: [0.6, 0.6, 2.2] as V3, armR: [0.6, 0.6, 2.2] as V3 } : mix(GESTURES.shrug); kexpr = f < T.first ? "shock" : "dazed"; }
-  else if (beat === "context") { kp = [X0 + 1.7, 0.25, 2.3]; ky = -0.5; kpose = f < T.dozen ? mix(GESTURES.point, { armR: [1.3, 0.5, 0.1] as V3, headYaw: -0.5 }) : mix(GESTURES.think); kexpr = f < T.dozen ? "focused" : "nervous"; }
+  else if (beat === "context") { kp = [X0 + 1.0, 0.25, 2.6]; ky = -0.5; kpose = f < T.dozen ? mix(GESTURES.point, { armR: [1.3, 0.5, 0.1] as V3, headYaw: -0.5 }) : mix(GESTURES.think); kexpr = f < T.dozen ? "focused" : "nervous"; }
   else if (beat === "conflict") { kp = [X1 + 1.25, 0.25, 2.3]; ky = -0.4; kpose = f < T.news ? mix(GESTURES.point, { armR: [1.3, 0.5, 0.1] as V3, headYaw: -0.5 }) : mix(GESTURES.cheer); kexpr = f < T.news ? "nervous" : "shock"; ks = f >= T.news ? 0.0001 : 0.9; }
   else if (beat === "turn") { kp = [X2 + 1.05, 0, 1.0]; ky = -0.5; kpose = f < T.act ? mix(GESTURES.point, { armR: [1.2, 0.4, 0.1] as V3 }) : mix(GESTURES.cheer); kexpr = f < T.act ? "focused" : "victory"; }
-  else { kp = [X3 + 1.1, 0, 0.6]; ky = -0.4; ks = 0.95; kpose = f < T.fish ? mix(GESTURES.point, { armR: [1.5, 0.3, 0.3] as V3 }) : mix(GESTURES.cheer, { bob: 0.07 * Math.abs(Math.sin(t * 6)) }); kexpr = f < T.fish ? "grin" : "laugh"; }
+  else { kp = [X3 + 0.75, 0, 0.8]; ky = -0.4; ks = 0.95; kpose = f < T.fish ? mix(GESTURES.point, { armR: [1.5, 0.3, 0.3] as V3 }) : mix(GESTURES.cheer, { bob: 0.07 * Math.abs(Math.sin(t * 6)) }); kexpr = f < T.fish ? "grin" : "laugh"; }
   W.kai.root.position.set(...kp); W.kai.root.rotation.set(0, ky, 0); W.kai.root.scale.setScalar(ks);
   W.kai.pose(mix(kpose, { expr: kexpr as never, blink: blinkAt(fc, 1), wind: t * 5 }));
   W.rod.visible = beat === "payoff" && f < T.fish; W.rod.position.set(0.55, 1.4, 0.4); W.rod.rotation.set(0, 0, 0.9);

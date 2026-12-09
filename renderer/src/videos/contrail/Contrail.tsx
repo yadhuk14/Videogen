@@ -208,9 +208,9 @@ const Inner: React.FC<{ f: number }> = ({ f }) => {
   }));
 
   // Kai
-  let kp: V3 = [-0.9, 0.3, 1.6], ky = -0.15, kpose = {}, kexpr: string = "grin", ks = 0.9;
+  let kp: V3 = [-0.45, 0.3, 1.9], ky = -0.15, kpose = {}, kexpr: string = "grin", ks = 0.9;
   if (beat === "hook") { kpose = f < T.smoke ? mix(GESTURES.point, { armR: [2.6, 0.4, 0.1] as V3, headNod: -0.4 }) : mix(GESTURES.point, { armR: [2.4, 0.4, 0.1] as V3, armL: [0.3, 0.6, 1.8] as V3, headNod: -0.3 }); kexpr = f < T.smoke ? "shock" : "grin"; }
-  else if (beat === "context") { kp = [X0 + 1.2, 0, 2.2]; ky = -0.5; kpose = f < T.vapour ? mix(GESTURES.point, { armR: [1.4, 0.5, 0.1] as V3, headYaw: -0.4 }) : mix(GESTURES.point, { armL: [1.4, -0.5, 0.1] as V3, headYaw: 0.6 }); kexpr = f < T.vapour ? "focused" : "grin"; }
+  else if (beat === "context") { kp = [X0 + 0.75, 0, 2.6]; ky = -0.5; kpose = f < T.vapour ? mix(GESTURES.point, { armR: [1.4, 0.5, 0.1] as V3, headYaw: -0.4 }) : mix(GESTURES.point, { armL: [1.4, -0.5, 0.1] as V3, headYaw: 0.6 }); kexpr = f < T.vapour ? "focused" : "grin"; }
   else if (beat === "conflict") { kp = [X1 + 1.4, -0.1, 1.8]; ky = -0.5; ks = 0.75; kpose = mix(idle(t, 2), { armL: [0.4, 0.2, 2.4] as V3, armR: [0.4, 0.2, 2.4] as V3, bob: 0.015 * Math.sin(t * 40) }); kexpr = f < T.freezes ? "nervous" : "shock"; }
   else if (beat === "turn") { ks = 0.0001; }
   else { kp = [X3 + 0.4, 0, 1.6]; ky = -0.2; ks = 0.95; kpose = f < T.clouds ? mix(GESTURES.point, { armR: [2.4, 0.4, 0.1] as V3, headNod: -0.3 }) : mix(GESTURES.cheer, { bob: 0.07 * Math.abs(Math.sin(t * 6)) }); kexpr = f < T.clouds ? "grin" : "laugh"; }
