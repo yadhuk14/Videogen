@@ -27,7 +27,9 @@ full unless asked.
   Prefer the playbook formats (true surprising stories, escalating builds where every fix makes a new problem).
 - Story formula: one-line paradox hook → setting → 3-4 escalating beats → snap → deadpan double line →
   one-idea explanation via an everyday analogy ("You see…" or a variant; vary it) → consequence → callback twist.
-  ~3.7 words/s, **10-25 s**, no dead air. English only. **Full word-synced captions** (paper caption boxes,
+  Natural pace ~2.9 words/s (≤70 words for 24 s; voice at --speed 1.15, never above 1.2), written as flowing
+  SPOKEN sentences (connectors like so/but/until/then, few one-word fragments; caption beats come from the
+  timing keys, not from chopping the script), **10-25 s**, no dead air. English only. **Full word-synced captions** (paper caption boxes,
   `tools/make_captions.py`).
 - Theme C in every Short: palette paper #FFF4DC / ink blue #1D4E89 / comic red #D62839 / pop yellow #FFD60A /
   ink #121212; colour script Hook red → Context paper → Conflict night #3A4250 → Turn blue → Payoff yellow sunburst.

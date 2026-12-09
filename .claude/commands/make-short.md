@@ -19,7 +19,7 @@ stop, tell the user (PushNotification / final message) why, and upload nothing.
    web-fetch agent; get the second source with WebSearch. Every claim ≥2 sources → `runs/<date>/<slug>/sources.json`.
 2. **Script** (`narration.txt` spoken words, `captions.txt` same words with digits/symbols): 50-60 words, formula from
    CLAUDE.md (paradox hook → escalate → "You see…" → twist). Only claims your sources state; soften when unsure.
-3. **Voice.** `HF_HUB_DISABLE_XET=1 python tools/tts.py runs/<date>/<slug>/narration.txt runs/<date>/<slug> --voice bm_george --speed 1.32`
+3. **Voice.** `HF_HUB_DISABLE_XET=1 python tools/tts.py runs/<date>/<slug>/narration.txt runs/<date>/<slug> --voice bm_george --speed 1.15` (never above 1.2: faster sounds rushed and forced; cut words instead)
    (target 15-20 s, ~3.5 words/s). Then `tools/make_timing.py` (beat keys s2,s3,s4,s5 + event words; watch prefix
    matches like "an"→"and", use `word#n` or a neighbour word with an offset) and `tools/make_captions.py`.
 4. **Build.** Copy `renderer/src/videos/meteorNap/` (newest template) to `renderer/src/videos/<camelSlug>/`, rewrite the

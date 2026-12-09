@@ -60,3 +60,10 @@ Read at the start of every run. Append dated, evidence-backed lessons only (anal
   never batch-upload more than ~8 Shorts in one day, and schedule next-day Shorts the evening before only if today's count is low.
 - A failed upload leaves publish/<id>.json committed; retry with `gh workflow run upload.yml -f id=<id>`. Commit publish JSONs you don't want uploaded yet with `[skip ci]`.
 - Lottery stills: put background people BEHIND the table facing +z; keep trucks/props inside the camera's frustum. Check with stills before rendering.
+
+## 2026-12-09 — Narration sounded forced (user feedback on Lake/Lottery/Pump)
+- Cause 1: TTS at --speed 1.24-1.32 (~3.5-3.8 words/s) to squeeze long scripts into 22 s: rushed, robotic.
+- Cause 2: uneven pauses (0.06 s after a full stop, 0.7 s after a comma) from whole-paragraph synthesis + silence capping.
+- Cause 3: scripts written as caption fragments ("So he did." "Stuck." "No more air,").
+- Fix: tts.py voices one sentence per call, caps comma pauses at 0.16 s, puts 0.3 s after full stops; speed 1.15;
+  scripts ≤70 words of flowing spoken sentences. Check pauses with ffmpeg silencedetect (whisper tiny's word gaps lie).
