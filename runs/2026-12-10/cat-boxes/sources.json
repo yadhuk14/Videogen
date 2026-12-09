@@ -1,0 +1,5 @@
+{"facts": [
+ {"claim": "2021 citizen-science study: cats sat in illusory (Kanizsa) squares about as often as in real taped squares", "sources": ["https://dx.doi.org/10.1016/j.applanim.2021.105338", "https://www.npr.org/2021/05/10/994262792/cats-take-if-i-fits-i-sits-seriously-even-if-the-space-is-just-an-illusion", "https://www.smithsonianmag.com/smart-news/if-i-fits-i-sits-experiment-shows-felines-also-sit-illusory-boxes-180977681"]},
+ {"claim": "Cats are ambush predators, and also prey for larger animals; enclosed spaces let them hide (widely cited explanation, not directly tested)", "sources": ["https://www.livescience.com/45461-why-do-cats-like-boxes.html", "https://www.popsci.com/environment/why-cats-love-boxes/"]},
+ {"claim": "Utrecht shelter study (Vinke et al. 2014): newly arrived cats given a hiding box had lower stress scores within days than cats without", "sources": ["https://research-portal.uu.nl/en/publications/will-a-hiding-box-provide-stress-reduction-for-shelter-cats/", "https://www.iflscience.com/plants-and-animals/boxes-really-do-reduce-cat-stress/"]}
+]}

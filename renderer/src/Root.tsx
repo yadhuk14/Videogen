@@ -12,6 +12,9 @@ import { EarthJump, EARTHJUMP_FRAMES } from "./videos/earthJump/EarthJump";
 import { GiantDrop, GIANTDROP_FRAMES } from "./videos/giantDrop/GiantDrop";
 import { WindowHole, WINDOWHOLE_FRAMES } from "./videos/windowHole/WindowHole";
 import { PumpStop, PUMPSTOP_FRAMES } from "./videos/pumpStop/PumpStop";
+import { CatBox, CATBOX_FRAMES } from "./videos/catBox/CatBox";
+import { Contrail, CONTRAIL_FRAMES } from "./videos/contrail/Contrail";
+import { RiverFire, RIVERFIRE_FRAMES } from "./videos/riverFire/RiverFire";
 import { LakeVanish, LAKEVANISH_FRAMES } from "./videos/lakeVanish/LakeVanish";
 import { LottoLoop, LOTTOLOOP_FRAMES } from "./videos/lottoLoop/LottoLoop";
 
@@ -30,6 +33,9 @@ export const Root: React.FC = () => (
     <Composition id="PumpStop" component={PumpStop} durationInFrames={PUMPSTOP_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LakeVanish" component={LakeVanish} durationInFrames={LAKEVANISH_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="LottoLoop" component={LottoLoop} durationInFrames={LOTTOLOOP_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="CatBox" component={CatBox} durationInFrames={CATBOX_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="Contrail" component={Contrail} durationInFrames={CONTRAIL_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="RiverFire" component={RiverFire} durationInFrames={RIVERFIRE_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="ToyLab" component={ToyLab} durationInFrames={TOYLAB_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

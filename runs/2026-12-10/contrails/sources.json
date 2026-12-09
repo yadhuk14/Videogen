@@ -1,0 +1,5 @@
+{"facts": [
+ {"claim": "Contrails are condensation trails: water vapour from burning jet fuel condenses and freezes into ice crystals; they are not smoke", "sources": ["https://www.faa.gov/contrails", "https://www.metoffice.gov.uk/learning/clouds/other-clouds/contrails", "https://www.globe.gov/web/s-cool/home/observation-and-reporting/contrails/the-science-of-contrails"]},
+ {"claim": "They form at cruising altitude where air is below about -40 C (sources give -36.5 to -40 C)", "sources": ["https://www.globe.gov/web/s-cool/home/observation-and-reporting/contrails/the-science-of-contrails", "https://en.wikipedia.org/wiki/Contrail"]},
+ {"claim": "In dry air contrails vanish in seconds to minutes; in humid air they persist and spread into cirrus-like clouds", "sources": ["https://earthobservatory.nasa.gov/images/78154/the-evolution-of-a-contrail", "https://www.faa.gov/contrails/fact-sheet"]}
+]}
