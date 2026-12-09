@@ -228,8 +228,8 @@ export const LottoLoop: React.FC = () => {
       {beat === "hook" && f < 50 && <Card x={540} y={250} text={"WON THE LOTTERY\n14 TIMES"} size={104} bg={C.yellow} rot={-3} t={(f + 4) / 7} />}
       {beat === "hook" && f >= 50 && <Card x={540} y={250} text={"NOT LUCK. MATHS."} size={104} bg={C.paper} rot={3} t={(f - 50) / 7} />}
       {beat === "context" && f < T.combos && <Card x={540} y={250} text={"STEFAN MANDEL\n🧮"} size={104} bg={C.paper} rot={-3} t={(f - T.s1 - 4) / 7} />}
-      {beat === "context" && f >= T.combos && f < T.every && <Card x={540} y={250} text={"COMBINATIONS\n< JACKPOT"} size={104} bg={C.yellow} rot={3} t={(f - T.combos) / 7} />}
-      {beat === "context" && f >= T.every && <Card x={540} y={250} text={"BUY EVERY\nSINGLE ONE!"} size={110} bg={C.red} color={C.paper} rot={-3} t={(f - T.every) / 7} />}
+      {beat === "context" && f >= T.combos && f < T.every && <Card x={540} y={250} text={"JACKPOT >\nEVERY TICKET"} size={104} bg={C.yellow} rot={3} t={(f - T.combos) / 7} />}
+      {beat === "context" && f >= T.every && <Card x={540} y={250} text={"BUY THEM\nALL!"} size={110} bg={C.red} color={C.paper} rot={-3} t={(f - T.every) / 7} />}
       {step && <Card x={540} y={250} text={step} size={112} bg={f >= T.warehouse ? C.red : C.yellow} color={f >= T.warehouse ? C.paper : C.ink} rot={f >= T.printers ? 3 : -3} t={(f - stepAt) / 6} />}
       {beat === "turn" && f < T.jackpot && <Card x={540} y={250} text={"VIRGINIA, 1992"} size={110} bg={C.paper} rot={-3} t={(f - T.s3 - 4) / 7} />}
       {beat === "turn" && f >= T.jackpot && f < T.truck && <Card x={540} y={250} text={"~7 MILLION\nCOMBINATIONS"} size={100} bg={C.yellow} rot={3} t={(f - T.jackpot - 20) / 7} />}

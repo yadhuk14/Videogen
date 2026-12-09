@@ -1,7 +1,7 @@
 """Free local narration with Kokoro (kokoro-onnx), then clean-up and word timings.
 
 Usage: python tools/tts.py <text_file> <out_dir> [--voice bm_george] [--speed 1.05]
-Writes <out_dir>/voice_raw.wav, voice.wav (pauses capped at 0.25 s, -14 LUFS, 48 kHz mono) and words.json.
+Writes <out_dir>/voice_raw.wav, voice.wav (even pauses: 0.3 s after sentences, <=0.16 s inside, -14 LUFS, 48 kHz mono) and words.json.
 Model files: $KOKORO_DIR (default /home/user/models/kokoro): model_quantized.onnx + voices.npz.
 """
 import argparse, json, os, subprocess, sys
@@ -11,19 +11,49 @@ import numpy as np, soundfile as sf
 KDIR = os.environ.get("KOKORO_DIR", "/home/user/models/kokoro")
 
 
+# pause after each sentence/phrase end (seconds): even, natural rhythm instead of Kokoro's random gaps
+PAUSE = {".": 0.30, "!": 0.26, "?": 0.38, ":": 0.22, ";": 0.22}
+INNER_MAX = 0.16  # cap on pauses inside a sentence (commas) so they never outlast a full stop
+
+
+def _trim(a, sr, thr=0.01):
+    idx = np.where(np.abs(a) > thr)[0]
+    return a[max(0, idx[0] - int(sr * 0.02)):idx[-1] + int(sr * 0.06)] if len(idx) else a
+
+
+def _cap_inner(a, sr, cap):
+    # shorten silent runs (>cap) inside a sentence to cap
+    win = int(sr * 0.01); n = len(a) // win
+    quiet = np.array([np.abs(a[i * win:(i + 1) * win]).max() < 0.01 for i in range(n)])
+    out, i = [], 0
+    while i < n:
+        j = i
+        while j < n and quiet[j] == quiet[i]: j += 1
+        seg = a[i * win:j * win]
+        if quiet[i] and (j - i) * win > cap * sr: seg = seg[:int(cap * sr)]
+        out.append(seg); i = j
+    out.append(a[n * win:])
+    return np.concatenate(out)
+
+
 def synth(text, voice, speed, out):
+    import re
     from kokoro_onnx import Kokoro
     k = Kokoro(os.path.join(KDIR, "model_quantized.onnx"), os.path.join(KDIR, "voices.npz"))
-    parts = []
-    for line in [l.strip() for l in text.splitlines() if l.strip()]:
-        a, sr = k.create(line, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
-        parts += [a, np.zeros(int(sr * 0.12), np.float32)]
-    sf.write(out, np.concatenate(parts), sr)
+    text = " ".join(text.split())
+    # one sentence (or colon/semicolon phrase) per call, so every phrase gets a full, natural intonation curve
+    sents = [x.strip() for x in re.findall(r"[^.!?:;]+[.!?:;]*", text) if x.strip()]
+    parts, sr = [], 24000
+    for snt in sents:
+        a, sr = k.create(snt, voice=voice, speed=speed, lang="en-gb" if voice.startswith("b") else "en-us")
+        a = _cap_inner(_trim(a, sr), sr, INNER_MAX)
+        parts += [a, np.zeros(int(sr * PAUSE.get(snt[-1], 0.2)), np.float32)]
+    sf.write(out, np.concatenate(parts[:-1] + [np.zeros(int(sr * 0.1), np.float32)]), sr)
 
 
 def clean(src, dst):
     # cap silences at 0.25 s, gentle EQ, loudness -14 LUFS, 48 kHz
-    af = ("silenceremove=stop_periods=-1:stop_duration=0.25:stop_threshold=-45dB,"
+    af = ("silenceremove=stop_periods=-1:stop_duration=0.45:stop_threshold=-45dB,"
           "highpass=f=70,acompressor=threshold=-20dB:ratio=2.5:attack=5:release=80,"
           "loudnorm=I=-14:TP=-1.5:LRA=7,aresample=48000")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", src, "-af", af, "-ac", "1", dst], check=True)
@@ -44,7 +74,7 @@ def words(wav, out):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("text"); ap.add_argument("out")
-    ap.add_argument("--voice", default="bm_george"); ap.add_argument("--speed", type=float, default=1.05)
+    ap.add_argument("--voice", default="bm_george"); ap.add_argument("--speed", type=float, default=1.1)
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     raw, wav = os.path.join(a.out, "voice_raw.wav"), os.path.join(a.out, "voice.wav")
