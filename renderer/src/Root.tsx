@@ -19,6 +19,7 @@ import { LakeVanish, LAKEVANISH_FRAMES } from "./videos/lakeVanish/LakeVanish";
 import { LottoLoop, LOTTOLOOP_FRAMES } from "./videos/lottoLoop/LottoLoop";
 import { AmbShort1, AmbShort2, AMB_S1, AMB_S2 } from "./videos/ambulance/Shorts";
 import { AmbMain, AMB_MAIN } from "./videos/ambulance/Main";
+import { ThMain, ThS1, ThS2 } from "./videos/ambulance/Thumbs";
 
 export const Root: React.FC = () => (
   <>
@@ -41,6 +42,9 @@ export const Root: React.FC = () => (
     <Composition id="AmbShort1" component={AmbShort1} durationInFrames={AMB_S1.total} fps={30} width={1080} height={1920} />
     <Composition id="AmbShort2" component={AmbShort2} durationInFrames={AMB_S2.total} fps={30} width={1080} height={1920} />
     <Composition id="AmbMain" component={AmbMain} durationInFrames={AMB_MAIN.total} fps={30} width={1920} height={1080} />
+    <Composition id="AmbThumbMain" component={ThMain} durationInFrames={300} fps={30} width={1920} height={1080} />
+    <Composition id="AmbThumbS1" component={ThS1} durationInFrames={300} fps={30} width={1080} height={1920} />
+    <Composition id="AmbThumbS2" component={ThS2} durationInFrames={300} fps={30} width={1080} height={1920} />
     <Composition id="ToyLab" component={ToyLab} durationInFrames={TOYLAB_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );

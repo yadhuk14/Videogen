@@ -22,7 +22,8 @@ export type Act = "hook" | "queue" | "trial" | "saved" | "jam" | "link" | "clear
   | "corridor" | "detect" | "plan" | "closed" | "reroute" | "pilot" | "mirror";
 export type CardSpec = { at: number; text: string; bg?: string; color?: string; big?: boolean };
 export type Scene = { a: number; act: Act; beat: Beat; tr?: "splash" | "smash" | "cut"; sfx?: string; cards?: CardSpec[]; pop?: { at: number; text: string } ; opt?: Record<string, number> };
-export type Script = { total: number; scenes: Scene[]; caps: CapGroup[]; audio?: string; label?: string };
+export type Thumb = { title: string; sub?: string; kai?: V3; kaiYaw?: number; kaiS?: number; kaiExpr?: string };
+export type Script = { total: number; scenes: Scene[]; caps: CapGroup[]; audio?: string; label?: string; thumb?: Thumb };
 
 const FONT_ML = "'Baloo Chettan 2', 'Noto Sans Malayalam', sans-serif";
 let mlFont: Promise<unknown> | null = null;
@@ -277,6 +278,7 @@ const Inner: React.FC<{ S: Script; f: number }> = ({ S, f }) => {
   const r = act(Wd, sc, u, d, f);
   Wd.W.root.visible = !r.stage; Wd.stage.visible = Wd.burst.root.visible = !!r.stage;
   [Wd.bus, Wd.auto, Wd.carA, Wd.carB, Wd.amb1.root, Wd.amb2.root].forEach((o) => { if (r.stage) o.visible = false; });
+  const th = S.thumb; if (th?.kai) r.kai = { ...r.kai, at: th.kai, yaw: th.kaiYaw ?? r.kai.yaw, s: th.kaiS ?? r.kai.s, expr: th.kaiExpr ?? r.kai.expr, pose: mix(GESTURES.point, { armR: [1.3, 0.6, 0.1] as V3, headYaw: 0.2 }) };
   const k = r.kai, fc = on2s(f);
   Wd.kai.root.position.set(...k.at); Wd.kai.root.rotation.set(0, k.yaw, 0); Wd.kai.root.scale.setScalar(k.s);
   Wd.kai.pose(mix(idle(fc / 30, 1), k.pose, { expr: k.expr as never, blink: blinkAt(fc, 1), wind: (fc / 30) * 5 }));
@@ -337,6 +339,16 @@ const SplashTr: React.FC<{ f: number; at: number; W: number; H: number }> = ({ f
   return (<><AbsoluteFill style={{ background: C.ink, opacity: flood * (1 - drain), clipPath: drain > 0 ? `inset(${drain * 100}% 0 0 0)` : undefined }} /><Design W={W} H={H}><InkySplash f={f} at={at} /></Design></>);
 };
 
+const ThumbText: React.FC<{ th: Thumb; W: number; H: number }> = ({ th, W, H }) => {
+  const land = W > H;
+  return (<div style={{ position: "absolute", left: 0, right: 0, top: land ? 40 : 150, display: "flex", flexDirection: "column", alignItems: land ? "flex-start" : "center", paddingLeft: land ? 60 : 0, gap: land ? 18 : 30 }}>
+    <div style={{ background: C.yellow, color: C.ink, border: `10px solid ${C.ink}`, boxShadow: `16px 16px 0 ${C.ink}`, padding: land ? "20px 44px 4px" : "26px 44px 6px", fontFamily: FONT_ML, fontWeight: 800,
+      fontSize: land ? 120 : 150, lineHeight: 1.08, whiteSpace: "pre", textAlign: land ? "left" : "center", transform: "rotate(-3deg)" }}>{th.title}</div>
+    {th.sub && <div style={{ background: C.red, color: C.paper, border: `8px solid ${C.ink}`, boxShadow: `12px 12px 0 ${C.ink}`, padding: "12px 34px 0", fontFamily: FONT_ML, fontWeight: 800,
+      fontSize: land ? 72 : 76, lineHeight: 1.15, whiteSpace: "pre", textAlign: "center", transform: "rotate(2deg)" }}>{th.sub}</div>}
+  </div>);
+};
+
 export const AmbVideo: React.FC<{ S: Script }> = ({ S }) => {
   useThemeFonts(); useMlFont();
   const f = useCurrentFrame();
@@ -352,13 +364,14 @@ export const AmbVideo: React.FC<{ S: Script }> = ({ S }) => {
       <ThreeCanvas width={W} height={H} shadows gl={{ antialias: false, stencil: false, toneMappingExposure: 1.0 }} camera={{ fov: 42, near: 0.3, far: 900 }}>
         <Inner S={S} f={f} />
       </ThreeCanvas>
-      {card && <MlCard x={land ? W / 2 : 540} y={cardY} text={card.text} size={card.big ? (land ? 92 : 104) : (land ? 70 : 82)} bg={card.bg ?? (sc.beat === "payoff" ? C.red : sc.beat === "hook" ? C.yellow : C.paper)}
+      {S.thumb && <ThumbText th={S.thumb} W={W} H={H} />}
+      {!S.thumb && card && <MlCard x={land ? W / 2 : 540} y={cardY} text={card.text} size={card.big ? (land ? 92 : 104) : (land ? 70 : 82)} bg={card.bg ?? (sc.beat === "payoff" ? C.red : sc.beat === "hook" ? C.yellow : C.paper)}
         color={card.color ?? (sc.beat === "payoff" ? C.paper : C.ink)} rot={(sc.a + card.at) % 2 ? 3 : -3} t={(u - card.at) / 7} maxW={land ? 1300 : 960} />}
       {sc.pop && u >= sc.pop.at && u < sc.pop.at + 24 && <Design W={W} H={H}><SfxBurst text={sc.pop.text} x={760} y={640} width={560 * easeOutBack((u - sc.pop.at) / 6) * (1 - clamp((u - sc.pop.at - 19) / 5))} rot={-8 + (u - sc.pop.at) * 0.3} /></Design>}
       <Design W={W} H={H} anchor="right"><Inky f={f} x={land ? 880 : 900} y={land ? 1820 : 1850} size={land ? 300 : 240} mood={sc.beat === "conflict" || sc.beat === "hook" ? "worried" : sc.beat === "payoff" ? "happy" : "wow"} /></Design>
-      <MlCaptions f={f} groups={S.caps} y={capY} size={land ? 64 : 70} hidden={nearTr} maxW={land ? 1500 : 940} cx={W / 2} />
+      {!S.thumb && <MlCaptions f={f} groups={S.caps} y={capY} size={land ? 64 : 70} hidden={nearTr} maxW={land ? 1500 : 940} cx={W / 2} />}
       {S.scenes.map((s, i) => s.tr === "splash" ? <SplashTr key={i} f={f} at={s.a} W={W} H={H} /> : s.tr === "smash" ? <SmashTr key={i} f={f} at={s.a} text={s.sfx ?? "!"} W={W} H={H} /> : null)}
-      {S.label && <div style={{ position: "absolute", left: land ? 40 : 36, top: land ? 30 : 40, fontFamily: "Bangers, Impact, sans-serif", fontSize: land ? 40 : 44, color: C.ink, background: C.paper, border: `4px solid ${C.ink}`, padding: "4px 14px 0", letterSpacing: "0.04em" }}>{S.label}</div>}
+      {!S.thumb && S.label && <div style={{ position: "absolute", left: land ? 40 : 36, top: land ? 30 : 40, fontFamily: "Bangers, Impact, sans-serif", fontSize: land ? 40 : 44, color: C.ink, background: C.paper, border: `4px solid ${C.ink}`, padding: "4px 14px 0", letterSpacing: "0.04em" }}>{S.label}</div>}
       {S.audio ? <Audio src={staticFile(S.audio)} /> : null}
     </AbsoluteFill>
   );
