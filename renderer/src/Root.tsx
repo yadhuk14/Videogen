@@ -17,6 +17,7 @@ import { Contrail, CONTRAIL_FRAMES } from "./videos/contrail/Contrail";
 import { RiverFire, RIVERFIRE_FRAMES } from "./videos/riverFire/RiverFire";
 import { LakeVanish, LAKEVANISH_FRAMES } from "./videos/lakeVanish/LakeVanish";
 import { LottoLoop, LOTTOLOOP_FRAMES } from "./videos/lottoLoop/LottoLoop";
+import { AmbShort1, AmbShort2, AMB_S1, AMB_S2 } from "./videos/ambulance/Shorts";
 
 export const Root: React.FC = () => (
   <>
@@ -36,6 +37,8 @@ export const Root: React.FC = () => (
     <Composition id="CatBox" component={CatBox} durationInFrames={CATBOX_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="Contrail" component={Contrail} durationInFrames={CONTRAIL_FRAMES} fps={30} width={1080} height={1920} />
     <Composition id="RiverFire" component={RiverFire} durationInFrames={RIVERFIRE_FRAMES} fps={30} width={1080} height={1920} />
+    <Composition id="AmbShort1" component={AmbShort1} durationInFrames={AMB_S1.total} fps={30} width={1080} height={1920} />
+    <Composition id="AmbShort2" component={AmbShort2} durationInFrames={AMB_S2.total} fps={30} width={1080} height={1920} />
     <Composition id="ToyLab" component={ToyLab} durationInFrames={TOYLAB_FRAMES} fps={30} width={1080} height={1920} />
   </>
 );
